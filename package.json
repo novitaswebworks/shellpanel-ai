@@ -3,13 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "node scripts/copy-wasm.mjs && next dev",
+    "build": "node scripts/copy-wasm.mjs && next build",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test": "node scripts/copy-wasm.mjs && vitest run",
+    "test:e2e": "playwright test",
+    "eval": "node scripts/copy-wasm.mjs && tsx eval/run.ts"
   },
   "dependencies": {
     "@ai-sdk/groq": "^4.0.89",
@@ -25,6 +26,8 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tailwind-merge": "^2.5.5",
+    "tree-sitter-bash": "^0.25.1",
+    "web-tree-sitter": "^0.27.2",
     "zod": "^3.25.76"
   },
   "devDependencies": {
@@ -37,6 +40,7 @@
     "eslint-config-next": "16.4.6",
     "postcss": "^8.5",
     "tailwindcss": "^4.1.9",
+    "tsx": "^4.23.15",
     "typescript": "^5",
     "vitest": "^3.2.7"
   },

@@ -84,6 +84,12 @@ Analyzes a submitted shell command.
 
 ---
 
+## 📏 Accuracy
+
+`pnpm eval` scores 32 hand-labelled commands against real man pages and against explainshell.com — no AI judge, and it reuses the committed snapshot so it makes **zero AI calls** (`--refresh` re-asks the model once per command). Latest results: [`eval/REPORT.md`](eval/REPORT.md).
+
+---
+
 ## 🛡️ Security First
 
 ShellPanel AI is built with safety as a core principle:

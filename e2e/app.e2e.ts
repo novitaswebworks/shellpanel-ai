@@ -90,3 +90,38 @@ test("feedback buttons record a vote once", async ({ page }) => {
   await expect(page.getByRole("status")).toContainText("Thanks")
   await expect(page.getByRole("button", { name: "Yes, accurate" })).toHaveCount(0)
 })
+
+test("the bash parser loads and sharpens the risk check", async ({ page }) => {
+  await page.goto("/")
+  const input = prompt(page)
+  // hidden behind ";" — caught immediately, before or after the parser loads
+  await input.fill("cd /tmp;rm -rf ~/scratch")
+  await expect(page.locator("form").getByText("Critical")).toBeVisible()
+  // "rm" inside an echo string: the regex fallback over-flags it, the parser knows better
+  await input.fill('echo "never rm anything"')
+  await expect(page.locator("form").getByText("Low risk")).toBeVisible({ timeout: 10_000 })
+  // parsed highlighting: the redirect operator is its own coloured token
+  await input.fill("ls 2>&1 | head")
+  await expect(page.locator("form span", { hasText: /^>&$/ })).toBeVisible()
+})
+
+test("each flag shows the real man page text under the AI explanation", async ({ page }) => {
+  await mockExplain(page)
+  await page.route("**/api/man?*", (route) => {
+    const name = new URL(route.request().url()).searchParams.get("name")
+    return route.fulfill({
+      json: {
+        found: true, url: `https://man.archlinux.org/man/${name}.1`, summary: "tar - an archiving utility",
+        flags: { "-xzvf": [
+          { flag: "-x", header: "-x, --extract, --get", text: "Extract files from an archive." },
+          { flag: "-z", header: "-z, --gzip", text: "Filter the archive through gzip(1)." },
+        ] },
+      },
+    })
+  })
+  await page.goto("/?c=" + encodeURIComponent("tar -xzvf archive.tar.gz"))
+  await expect(page.getByText("from man tar")).toBeVisible()
+  await expect(page.getByText("-x, --extract, --get")).toBeVisible()
+  await expect(page.getByText("tar - an archiving utility")).toBeVisible()
+  await expect(page.getByRole("link", { name: /man tar/ })).toHaveAttribute("href", "https://man.archlinux.org/man/tar.1")
+})

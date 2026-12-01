@@ -31,6 +31,10 @@ describe("commandTester risk levels", () => {
     ["Remove-Item C:\\temp -Recurse -Force", "critical"],
     ["Stop-Process -Name chrome", "high"],
     ["Get-ChildItem -Path . -Filter *.log", "low"],
+    // found by the eval
+    ["rsync -avz --delete src/ user@host:/srv/app", "high"],
+    ['echo "export PATH=$HOME/bin:$PATH" >> ~/.bashrc', "medium"],
+    ["echo hi > ~/.zshrc", "medium"],
     // look-alikes that must stay safe
     ["sort data.txt > data.sorted.txt", "low"],
     ["echo done > /dev/null", "low"],

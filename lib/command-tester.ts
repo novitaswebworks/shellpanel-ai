@@ -1,3 +1,5 @@
+import type { ShellCommand } from './shell-ast'
+
 export type RiskLevel = 'low' | 'medium' | 'high' | 'critical'
 
 const RISK_ORDER: RiskLevel[] = ['low', 'medium', 'high', 'critical']
@@ -31,6 +33,8 @@ const RULES: RiskRule[] = [
   { test: /\bfind\b.*\s-delete\b/, level: 'high', warning: 'find -delete removes every match immediately — run without -delete first' },
   { test: /\b(mv|cp)\b.*\s\/dev\/null\s*$/, level: 'high', warning: 'Moving or copying into /dev/null throws the data away' },
   { test: /\b(stop-process|set-executionpolicy)\b/i, level: 'high', warning: 'Stops processes or weakens script security' },
+  { test: /\brsync\b.*\s--delete/, level: 'high', warning: 'rsync --delete removes files at the destination that are not in the source' },
+  { test: />>?\s*~?\/?[\w./-]*\/?\.(bashrc|bash_profile|zshrc|zprofile|profile|zshenv)\b/, level: 'medium', warning: 'Changes a shell startup file — it affects every new terminal' },
 ]
 
 export interface CommandTestResult {
@@ -125,7 +129,11 @@ tmpfs             816896       0    816896   0% /dev/shm`,
     }
   ]
 
-  testCommand(command: string): CommandTestResult {
+  /**
+   * @param parsed commands from the tree-sitter analysis when it has loaded; without it we fall back
+   *   to splitting on whitespace and shell punctuation, which over-matches but never misses `;rm`.
+   */
+  testCommand(command: string, parsed?: ShellCommand[]): CommandTestResult {
     const trimmed = command.trim()
     if (!trimmed) {
       return {
@@ -138,15 +146,19 @@ tmpfs             816896       0    816896   0% /dev/shm`,
       }
     }
 
-    const tokens = trimmed.split(/\s+/)
-    const baseCommand = tokens[0].toLowerCase()
+    const tokens = parsed?.length
+      ? parsed.flatMap(c => [c.name, ...c.args])
+      : trimmed.split(/[\s;&|`()]+/).map(t => t.replace(/^["'$]+|["']+$/g, '')).filter(Boolean)
+    // command names: from the parser when available, else every word (safe over-approximation)
+    const names = parsed?.length ? parsed.map(c => c.name.split('/').pop() ?? c.name) : tokens
+    const baseCommand = (names[0] ?? '').toLowerCase()
     
     const warnings: string[] = []
     let riskLevel: RiskLevel = 'low'
     let isSafe = true
 
     // Check every word, not just the first: `... | xargs kill` and `sudo rm` hide the dangerous part
-    const dangerous = [...new Set(tokens.map(t => t.toLowerCase()).filter(t => this.dangerousCommands.has(t)))]
+    const dangerous = [...new Set(names.map(t => t.toLowerCase()).filter(t => this.dangerousCommands.has(t)))]
     if (dangerous.length) {
       isSafe = false
       riskLevel = 'high'

@@ -1,0 +1,17 @@
+NAME
+       ls - list directory contents
+
+
+OPTIONS
+       -a, --all
+              do not ignore entries starting with .
+
+       -h, --human-readable
+              with -l and -s, print sizes like 1K 234M 2G etc.
+
+       -l     use a long listing format
+
+       -L, --dereference
+              when showing file information for a symbolic link, show
+              information for the file the link references rather than for the
+              link itself

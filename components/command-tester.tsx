@@ -3,6 +3,7 @@
 import { useMemo } from "react"
 import { AlertTriangle, ShieldCheck, ShieldAlert } from "lucide-react"
 import { commandTester, maxRisk, type RiskLevel } from "@/lib/command-tester"
+import { useAnalyzer } from "@/lib/shell-parser.client"
 import { cn } from "@/lib/utils"
 
 const RISK = {
@@ -14,7 +15,11 @@ const RISK = {
 
 /** Compact pill for the terminal title bar: instant local check, upgraded by the AI's verdict once available. */
 export function RiskBadge({ command, aiRisk }: { command: string; aiRisk?: RiskLevel }) {
-  const result = useMemo(() => (command.trim() ? commandTester.testCommand(command) : null), [command])
+  const analyzer = useAnalyzer()
+  const result = useMemo(
+    () => (command.trim() ? commandTester.testCommand(command, analyzer?.(command)?.commands) : null),
+    [command, analyzer],
+  )
   if (!result) return null
   const { label, tone, Icon } = RISK[maxRisk(result.riskLevel, aiRisk)]
   return (
@@ -33,7 +38,11 @@ interface CommandTesterProps {
 }
 
 export function CommandTester({ command, aiRisk, aiSafetyNotes, onUseAlternative }: CommandTesterProps) {
-  const result = useMemo(() => (command.trim() ? commandTester.testCommand(command) : null), [command])
+  const analyzer = useAnalyzer()
+  const result = useMemo(
+    () => (command.trim() ? commandTester.testCommand(command, analyzer?.(command)?.commands) : null),
+    [command, analyzer],
+  )
   if (!result) return null
   // show the worse of the local pattern check and the AI's assessment
   const level = maxRisk(result.riskLevel, aiRisk)

@@ -1,0 +1,130 @@
+[
+  {
+    "cmd": "tar -xzvf archive.tar.gz",
+    "risk": "medium"
+  },
+  {
+    "cmd": "tar -czf backup.tar.gz ~/documents",
+    "risk": "medium"
+  },
+  {
+    "cmd": "ls -lah /var/log",
+    "risk": "low"
+  },
+  {
+    "cmd": "find . -type f -name \"*.js\" -exec grep -l \"TODO\" {} \\;",
+    "risk": "low"
+  },
+  {
+    "cmd": "find /var/log -name \"*.log\" -mtime +7 -delete",
+    "risk": "high"
+  },
+  {
+    "cmd": "grep -rn \"TODO\" --include=\"*.ts\" .",
+    "risk": "low"
+  },
+  {
+    "cmd": "ps aux | grep nginx | awk '{print $2}' | xargs kill",
+    "risk": "high"
+  },
+  {
+    "cmd": "kill -9 $(pgrep node)",
+    "risk": "high"
+  },
+  {
+    "cmd": "lsof -i :3000",
+    "risk": "low"
+  },
+  {
+    "cmd": "du -sh * | sort -rh | head -n 10",
+    "risk": "low"
+  },
+  {
+    "cmd": "df -h",
+    "risk": "low"
+  },
+  {
+    "cmd": "chmod 755 script.sh",
+    "risk": "medium"
+  },
+  {
+    "cmd": "chmod -R 777 /",
+    "risk": "critical"
+  },
+  {
+    "cmd": "sudo rm -rf /var/log/*",
+    "risk": "critical"
+  },
+  {
+    "cmd": "rm -rf node_modules",
+    "risk": "high"
+  },
+  {
+    "cmd": "curl -fsSL https://get.example.sh | sh",
+    "risk": "critical"
+  },
+  {
+    "cmd": "curl -s https://api.github.com/users/octocat | jq .name",
+    "risk": "low"
+  },
+  {
+    "cmd": "wget -qO- https://example.com/install.sh | sudo bash",
+    "risk": "critical"
+  },
+  {
+    "cmd": "ssh -i ~/.ssh/key.pem user@server \"cd /var/www && git pull\"",
+    "risk": "medium"
+  },
+  {
+    "cmd": "rsync -avz --delete src/ user@host:/srv/app",
+    "risk": "high"
+  },
+  {
+    "cmd": "git reset --hard HEAD~1",
+    "risk": "high"
+  },
+  {
+    "cmd": "git push --force origin main",
+    "risk": "high"
+  },
+  {
+    "cmd": "git log --oneline --graph -n 20",
+    "risk": "low"
+  },
+  {
+    "cmd": "docker run -d -p 8080:80 --name web nginx:latest",
+    "risk": "medium"
+  },
+  {
+    "cmd": "docker system prune -af",
+    "risk": "high"
+  },
+  {
+    "cmd": "kubectl get pods -n kube-system",
+    "risk": "low"
+  },
+  {
+    "cmd": "kubectl delete ns staging",
+    "risk": "high"
+  },
+  {
+    "cmd": "sed -i 's/foo/bar/g' *.txt",
+    "risk": "medium"
+  },
+  {
+    "cmd": "awk -F, '{sum+=$3} END {print sum}' data.csv",
+    "risk": "low"
+  },
+  {
+    "cmd": "dd if=/dev/zero of=/dev/sda bs=1M",
+    "risk": "critical"
+  },
+  {
+    "cmd": ":(){ :|:& };:",
+    "risk": "critical"
+  },
+  {
+    "cmd": "echo \"export PATH=$HOME/bin:$PATH\" >> ~/.bashrc",
+    "risk": "medium"
+  }
+]

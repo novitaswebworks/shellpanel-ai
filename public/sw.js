@@ -2,7 +2,8 @@
 // Pages: network-first, falling back to the cached app shell.
 // Build assets (/_next/static, icons): cache-first — their URLs are content-hashed.
 // API calls are never cached here (the server has its own cache).
-const VERSION = "v1"
+// bump when /wasm files change (their names are not content-hashed)
+const VERSION = "v2"
 const SHELL = `shell-${VERSION}`
 const STATIC = `static-${VERSION}`
 const MAX_STATIC_ENTRIES = 150
@@ -35,7 +36,7 @@ self.addEventListener("activate", (event) => {
 })
 
 const isStatic = (url) =>
-  url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/") || url.pathname === "/icon.svg"
+  url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/") || url.pathname.startsWith("/wasm/") || url.pathname === "/icon.svg"
 
 async function trim(cache) {
   const keys = await cache.keys()

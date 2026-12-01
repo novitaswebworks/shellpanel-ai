@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { Check, Copy } from "lucide-react"
 import type { CommandPart } from "@/lib/explain-schema"
+import { useManPages } from "@/lib/use-man-pages"
 import { cn } from "@/lib/utils"
 
 export type { CommandPart }
@@ -10,7 +11,7 @@ export type { CommandPart }
 const TYPES = new Set(["command", "option", "argument", "pipe", "redirect", "operator"])
 const tokVar = (type: string) => `var(--tok-${TYPES.has(type) ? type : "argument"})`
 
-const manUrl = (name: string, shell?: string) =>
+const manUrl = (raw: string, shell?: string, name = raw.replace(/\(\w+\)$/, "")) =>
   shell === "powershell" || /^[A-Z][a-z]+-[A-Z]/.test(name)
     ? `https://learn.microsoft.com/en-us/search/?terms=${encodeURIComponent(name)}`
     : `https://man.archlinux.org/search?q=${encodeURIComponent(name)}&go=Go`
@@ -24,6 +25,7 @@ interface VisualCommandExplainerProps {
 export function VisualCommandExplainer({ command, parts, shell }: VisualCommandExplainerProps) {
   const [active, setActive] = useState<number | null>(null)
   const [copied, setCopied] = useState(false)
+  const grounding = useManPages(parts, shell)
 
   const copy = async () => {
     await navigator.clipboard.writeText(command)
@@ -91,11 +93,30 @@ export function VisualCommandExplainer({ command, parts, shell }: VisualCommandE
                 <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">{part.type}</span>
               </div>
             </div>
-            <div className="text-sm leading-relaxed text-foreground/85">
+            <div className="min-w-0 text-sm leading-relaxed text-foreground/85">
               {part.explanation}
+              {/* the real man page text, so the AI's claim can be checked against the source */}
+              {grounding[i]?.summary && (
+                <p className="mt-1.5 text-xs text-muted-foreground">
+                  <span className="font-mono text-foreground/60">NAME</span> {grounding[i]!.summary}
+                </p>
+              )}
+              {grounding[i]?.matches && (
+                <figure className="mt-2.5 rounded-md border-l-2 border-[color-mix(in_oklch,var(--tok)_55%,transparent)] bg-muted/50 px-3 py-2 text-xs leading-relaxed">
+                  {grounding[i]!.matches!.map((m) => (
+                    <p key={m.flag} className="[&+p]:mt-1.5">
+                      <code className="font-mono text-foreground/80">{m.header}</code>
+                      <span className="text-muted-foreground"> — {m.text}</span>
+                    </p>
+                  ))}
+                  <figcaption className="mt-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                    from man {grounding[i]!.program}
+                  </figcaption>
+                </figure>
+              )}
               {part.manPage && (
                 <a
-                  href={manUrl(part.manPage, shell)}
+                  href={grounding[i]?.url ?? manUrl(part.manPage, shell)}
                   target="_blank"
                   rel="noreferrer"
                   className="mt-1 block w-fit font-mono text-xs text-muted-foreground underline-offset-4 hover:text-accent-ink hover:underline"

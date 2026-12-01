@@ -1,4 +1,7 @@
+"use client"
+
 import { useMemo } from "react"
+import { useAnalyzer } from "@/lib/shell-parser.client"
 import { tokenize } from "@/lib/tokenize"
 
 interface SyntaxHighlighterProps {
@@ -7,7 +10,9 @@ interface SyntaxHighlighterProps {
 }
 
 export function SyntaxHighlighter({ command, className }: SyntaxHighlighterProps) {
-  const parts = useMemo(() => tokenize(command), [command])
+  const analyzer = useAnalyzer()
+  // real bash grammar once loaded; the instant regex tokenizer until then
+  const parts = useMemo(() => analyzer?.(command)?.tokens ?? tokenize(command), [analyzer, command])
 
   return (
     <div className={`font-mono text-sm ${className ?? ""}`}>

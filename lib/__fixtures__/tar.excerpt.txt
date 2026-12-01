@@ -1,0 +1,32 @@
+NAME
+       tar - an archiving utility
+
+
+OPTIONS
+       -x, --extract, --get
+              Extract files from an archive.  Arguments are optional.  When
+              given, they specify names of the archive members to be
+              extracted.
+
+       -z, --gzip, --gunzip, --ungzip
+              Filter the archive through gzip(1).
+
+       -v, --verbose
+              Verbosely list files processed.  Each instance of this option on
+              the command line increases the verbosity level by one.  The
+              maximum verbosity level is 3.  For a detailed discussion of how
+              various verbosity levels affect tar's output, please refer to
+              GNU Tar Manual, subsection 2.5.2 "The '--verbose' Option".
+
+       -f, --file=ARCHIVE
+              Use archive file or device ARCHIVE.  If this option is not
+              given, tar will first examine the environment variable `TAPE'.
+              If it is set, its value will be used as the archive name.
+              Otherwise, tar will assume the compiled-in default.  The default
+              value can be inspected either using the --show-defaults option,
+              or at the end of the tar --help output.
+
+       -c, --create
+              Create a new archive.  Arguments supply the names of the files
+              to be archived.  Directories are archived recursively, unless
+              the --no-recursion option is given.

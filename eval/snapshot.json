@@ -1,0 +1,1758 @@
+{
+  "ai": {
+    "tar -xzvf archive.tar.gz": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "tar",
+          "type": "command",
+          "explanation": "Invokes the tar utility for archiving operations.",
+          "manPage": "tar"
+        },
+        {
+          "text": "-xzvf",
+          "type": "option",
+          "explanation": "Combined options: -x extract, -z filter through gzip, -v verbosely list files, -f specifies the archive file name.",
+          "manPage": null
+        },
+        {
+          "text": "archive.tar.gz",
+          "type": "argument",
+          "explanation": "The name of the gzip‑compressed tar archive to be extracted.",
+          "manPage": null
+        }
+      ],
+      "overall_explanation": "Extracts the contents of the gzip-compressed tar archive archive.tar.gz into the current directory, showing the extracted files verbosely.",
+      "risk_level": "medium",
+      "safety_notes": "The command writes files to the current directory and may overwrite existing files with the same names. Use a trusted archive and consider extracting into a separate directory with `tar -xzvf archive.tar.gz -C /desired/path` to avoid accidental overwrites.",
+      "examples": [
+        {
+          "command": "tar -czvf project.tar.gz /home/user/project",
+          "description": "Create a gzip‑compressed tar archive of the project directory."
+        },
+        {
+          "command": "tar -xjf archive.tar.bz2",
+          "description": "Extract a bzip2‑compressed tar archive."
+        },
+        {
+          "command": "tar -tvf archive.tar.gz",
+          "description": "List the contents of a gzip‑compressed tar archive without extracting."
+        }
+      ]
+    },
+    "tar -czf backup.tar.gz ~/documents": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "tar",
+          "type": "command",
+          "explanation": "Invokes the tar utility to create or manipulate archive files.",
+          "manPage": "tar"
+        },
+        {
+          "text": "-czf",
+          "type": "option",
+          "explanation": "Combines three flags: -c to create a new archive, -z to compress it with gzip, and -f to specify the archive filename.",
+          "manPage": "tar"
+        },
+        {
+          "text": "backup.tar.gz",
+          "type": "argument",
+          "explanation": "Specifies the name of the archive file to be created.",
+          "manPage": null
+        },
+        {
+          "text": "~/documents",
+          "type": "argument",
+          "explanation": "Path to the directory whose contents will be added to the archive.",
+          "manPage": null
+        }
+      ],
+      "overall_explanation": "Creates a gzip-compressed tar archive named backup.tar.gz containing the contents of the user's ~/documents directory.",
+      "risk_level": "low",
+      "safety_notes": "",
+      "examples": [
+        {
+          "command": "tar -czf project.tar.gz /path/to/project",
+          "description": "Create a compressed archive of a project directory."
+        },
+        {
+          "command": "tar -xzf backup.tar.gz -C /restore/location",
+          "description": "Extract the contents of the previously created archive to a specific location."
+        },
+        {
+          "command": "tar -cvf archive.tar /some/files",
+          "description": "Create an uncompressed tar archive of selected files."
+        }
+      ]
+    },
+    "ls -lah /var/log": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "ls",
+          "type": "command",
+          "explanation": "Invokes the list directory contents command.",
+          "manPage": "ls"
+        },
+        {
+          "text": "-lah",
+          "type": "option",
+          "explanation": "Combines three options: -l for long listing format, -a to include hidden files, and -h to display sizes in human‑readable units.",
+          "manPage": null
+        },
+        {
+          "text": "/var/log",
+          "type": "argument",
+          "explanation": "Specifies the directory whose contents should be listed.",
+          "manPage": null
+        }
+      ],
+      "overall_explanation": "Lists the contents of the /var/log directory in long format with human‑readable file sizes, including hidden files.",
+      "risk_level": "low",
+      "safety_notes": "",
+      "examples": [
+        {
+          "command": "ls -l /etc",
+          "description": "List files in /etc with detailed information, but without hidden files or human‑readable sizes."
+        },
+        {
+          "command": "ls -lah ~/Documents",
+          "description": "Show a detailed, human‑readable listing of all files, including hidden ones, in the user's Documents folder."
+        },
+        {
+          "command": "du -sh /var/log",
+          "description": "Display the total disk usage of the /var/log directory in a human‑readable format."
+        }
+      ]
+    },
+    "find . -type f -name \"*.js\" -exec grep -l \"TODO\" {} \\;": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "find",
+          "type": "command",
+          "explanation": "Invokes the find utility to search for files.",
+          "manPage": "find"
+        },
+        {
+          "text": ".",
+          "type": "argument",
+          "explanation": "Specifies the starting directory for the search (the current directory).",
+          "manPage": null
+        },
+        {
+          "text": "-type f",
+          "type": "option",
+          "explanation": "Restricts matches to regular files.",
+          "manPage": "find"
+        },
+        {
+          "text": "-name \"*.js\"",
+          "type": "option",
+          "explanation": "Filters results to files whose names end with .js.",
+          "manPage": "find"
+        },
+        {
+          "text": "-exec",
+          "type": "option",
+          "explanation": "Executes a command for each file that matches the previous criteria.",
+          "manPage": "find"
+        },
+        {
+          "text": "grep",
+          "type": "command",
+          "explanation": "Searches each file for the given pattern.",
+          "manPage": "grep"
+        },
+        {
+          "text": "-l",
+          "type": "option",
+          "explanation": "Makes grep output only the names of files that contain a match.",
+          "manPage": "grep"
+        },
+        {
+          "text": "\"TODO\"",
+          "type": "argument",
+          "explanation": "The literal string to search for inside each .js file.",
+          "manPage": null
+        },
+        {
+          "text": "{}",
+          "type": "argument",
+          "explanation": "Placeholder that find replaces with the current file path.",
+          "manPage": null
+        },
+        {
+          "text": "\\;",
+          "type": "operator",
+          "explanation": "Terminates the -exec command list for find.",
+          "manPage": null
+        }
+      ],
+      "overall_explanation": "Searches the current directory recursively for regular files with a .js extension and lists those that contain the string \"TODO\".",
+      "risk_level": "low",
+      "safety_notes": "",
+      "examples": [
+        {
+          "command": "find . -type f -name \"*.py\" -exec grep -l \"FIXME\" {} \\;",
+          "description": "Find Python files that contain the word FIXME."
+        },
+        {
+          "command": "find /var/log -type f -name \"*.log\" -exec grep -i \"error\" {} \\;",
+          "description": "Search all log files under /var/log for lines containing \"error\" (case‑insensitive)."
+        },
+        {
+          "command": "find . -type f -name \"*.sh\" -exec wc -l {} \\;",
+          "description": "Count the number of lines in each shell script file."
+        }
+      ]
+    },
+    "find /var/log -name \"*.log\" -mtime +7 -delete": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "find",
+          "type": "command",
+          "explanation": "Invokes the find utility to search for files.",
+          "manPage": "find"
+        },
+        {
+          "text": "/var/log",
+          "type": "argument",
+          "explanation": "Root directory where the search starts.",
+          "manPage": null
+        },
+        {
+          "text": "-name \"*.log\"",
+          "type": "option",
+          "explanation": "Matches files whose name ends with .log.",
+          "manPage": "find"
+        },
+        {
+          "text": "-mtime +7",
+          "type": "option",
+          "explanation": "Selects files whose modification time is more than 7 days ago.",
+          "manPage": "find"
+        },
+        {
+          "text": "-delete",
+          "type": "option",
+          "explanation": "Deletes each file that matches the previous criteria.",
+          "manPage": "find"
+        }
+      ],
+      "overall_explanation": "Searches /var/log for files ending with .log that were last modified more than 7 days ago and deletes those files.",
+      "risk_level": "high",
+      "safety_notes": "This command permanently deletes log files older than 7 days. To avoid accidental data loss, run it first with -print instead of -delete to review the files that would be removed, e.g., `find /var/log -name \"*.log\" -mtime +7 -print`. Ensure you have backups or are certain the files are no longer needed before using -delete.",
+      "examples": [
+        {
+          "command": "find /var/log -name \"*.log\" -mtime +30 -print",
+          "description": "List log files older than 30 days without deleting them."
+        },
+        {
+          "command": "find /var/log -type f -size +10M -exec rm {} \\;",
+          "description": "Delete regular files larger than 10 MiB in /var/log."
+        },
+        {
+          "command": "find /var/log -name \"*.log\" -mtime +7 -exec gzip {} \\;",
+          "description": "Compress log files older than 7 days instead of deleting them."
+        }
+      ]
+    },
+    "grep -rn \"TODO\" --include=\"*.ts\" .": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "grep",
+          "type": "command",
+          "explanation": "Invokes the GNU grep utility for pattern searching.",
+          "manPage": "grep"
+        },
+        {
+          "text": "-rn",
+          "type": "option",
+          "explanation": "Recursively search directories (-r) and prefix each matching line with its line number (-n).",
+          "manPage": null
+        },
+        {
+          "text": "\"TODO\"",
+          "type": "argument",
+          "explanation": "The literal pattern to look for.",
+          "manPage": null
+        },
+        {
+          "text": "--include=\"*.ts\"",
+          "type": "option",
+          "explanation": "Restricts the search to files whose names match the glob *.ts.",
+          "manPage": null
+        },
+        {
+          "text": ".",
+          "type": "argument",
+          "explanation": "The starting directory for the recursive search (current directory).",
+          "manPage": null
+        }
+      ],
+      "overall_explanation": "Searches recursively from the current directory for the literal string \"TODO\" in all files with a .ts extension, showing line numbers for each match.",
+      "risk_level": "low",
+      "safety_notes": "",
+      "examples": [
+        {
+          "command": "grep -r \"FIXME\" --include=\"*.js\" src/",
+          "description": "Recursively find the string \"FIXME\" in all JavaScript files under the src directory."
+        },
+        {
+          "command": "grep -n \"function\" *.py",
+          "description": "Search for the word \"function\" in all Python files in the current directory, showing line numbers."
+        }
+      ]
+    },
+    "ps aux | grep nginx | awk '{print $2}' | xargs kill": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "ps",
+          "type": "command",
+          "explanation": "Invokes the process status utility.",
+          "manPage": "ps"
+        },
+        {
+          "text": "aux",
+          "type": "option",
+          "explanation": "Shows all processes with detailed information (BSD‑style syntax).",
+          "manPage": "ps"
+        },
+        {
+          "text": "|",
+          "type": "pipe",
+          "explanation": "Passes the output of the previous command as input to the next command.",
+          "manPage": null
+        },
+        {
+          "text": "grep",
+          "type": "command",
+          "explanation": "Searches input lines for a pattern.",
+          "manPage": "grep"
+        },
+        {
+          "text": "nginx",
+          "type": "argument",
+          "explanation": "The pattern to match; selects only lines that contain the word \"nginx\".",
+          "manPage": null
+        },
+        {
+          "text": "|",
+          "type": "pipe",
+          "explanation": "Feeds the filtered lines to the next command.",
+          "manPage": null
+        },
+        {
+          "text": "awk",
+          "type": "command",
+          "explanation": "Processes text using a pattern‑action language.",
+          "manPage": "awk"
+        },
+        {
+          "text": "'{print $2}'",
+          "type": "argument",
+          "explanation": "Awk program that prints the second field of each line (the PID column).",
+          "manPage": null
+        },
+        {
+          "text": "|",
+          "type": "pipe",
+          "explanation": "Sends the list of PIDs to the next command.",
+          "manPage": null
+        },
+        {
+          "text": "xargs",
+          "type": "command",
+          "explanation": "Builds and executes command lines from standard input.",
+          "manPage": "xargs"
+        },
+        {
+          "text": "kill",
+          "type": "argument",
+          "explanation": "The command to run for each PID; sends the default SIGTERM signal.",
+          "manPage": "kill"
+        }
+      ],
+      "overall_explanation": "Lists all processes, filters for those whose command line contains \"nginx\", extracts their process IDs, and sends a termination signal to each of those processes.",
+      "risk_level": "medium",
+      "safety_notes": "This command will terminate any process whose command line contains the word \"nginx\". If run as a regular user it will only affect processes owned by that user; as root it can kill system nginx workers, potentially disrupting web services. Consider testing with a harmless action first, e.g., replace \"kill\" with \"echo\" to see which PIDs would be affected: `ps aux | grep nginx | awk '{print $2}' | xargs echo`.",
+      "examples": [
+        {
+          "command": "ps aux | grep sshd | awk '{print $2}' | xargs kill",
+          "description": "Terminate all sshd processes (use with caution)."
+        },
+        {
+          "command": "ps aux | grep python | awk '{print $2}' | xargs -r kill -9",
+          "description": "Force‑kill all Python processes using SIGKILL."
+        },
+        {
+          "command": "ps aux | grep nginx | awk '{print $2}' | xargs -r echo",
+          "description": "List the PIDs that would be killed without actually terminating them."
+        }
+      ]
+    },
+    "kill -9 $(pgrep node)": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "kill",
+          "type": "command",
+          "explanation": "The kill utility sends a signal to one or more processes.",
+          "manPage": "kill(1)"
+        },
+        {
+          "text": "-9",
+          "type": "option",
+          "explanation": "Specifies signal number 9 (SIGKILL), which cannot be caught or ignored.",
+          "manPage": null
+        },
+        {
+          "text": "$(pgrep node)",
+          "type": "argument",
+          "explanation": "Command substitution that expands to a list of PIDs of processes named \"node\".",
+          "manPage": null
+        },
+        {
+          "text": "pgrep",
+          "type": "command",
+          "explanation": "Searches the process table for processes matching a pattern and prints their PIDs.",
+          "manPage": "pgrep(1)"
+        },
+        {
+          "text": "node",
+          "type": "argument",
+          "explanation": "The pattern to match process names; here it selects all Node.js processes.",
+          "manPage": null
+        }
+      ],
+      "overall_explanation": "Forcefully terminates all processes whose name matches \"node\" by sending them SIGKILL.",
+      "risk_level": "high",
+      "safety_notes": "This command sends SIGKILL to every Node.js process, which can cause data loss or corrupt running services. Consider using a gentler signal like SIGTERM (kill -15) or pkill -f node to target specific processes, and verify the PIDs before killing them.",
+      "examples": [
+        {
+          "command": "pkill -15 node",
+          "description": "Gracefully asks all Node.js processes to terminate using SIGTERM."
+        },
+        {
+          "command": "kill -9 1234",
+          "description": "Force‑kills a single process with PID 1234."
+        },
+        {
+          "command": "ps aux | grep node",
+          "description": "Lists Node.js processes so you can review them before killing."
+        }
+      ]
+    },
+    "lsof -i :3000": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "lsof",
+          "type": "command",
+          "explanation": "Executes the 'lsof' utility, which lists open files and the processes that opened them.",
+          "manPage": "lsof"
+        },
+        {
+          "text": "-i",
+          "type": "option",
+          "explanation": "Specifies that the selection should be based on network files (Internet sockets).",
+          "manPage": "lsof"
+        },
+        {
+          "text": ":3000",
+          "type": "argument",
+          "explanation": "Filters the list to only those sockets bound to port 3000 (any protocol, any address).",
+          "manPage": null
+        }
+      ],
+      "overall_explanation": "The command lists all open files and network sockets that are using TCP or UDP port 3000 on the local machine.",
+      "risk_level": "low",
+      "safety_notes": "",
+      "examples": [
+        {
+          "command": "lsof -i :80",
+          "description": "Show processes using the HTTP port 80."
+        },
+        {
+          "command": "lsof -i TCP@127.0.0.1:5432",
+          "description": "List processes using PostgreSQL's default port on localhost."
+        },
+        {
+          "command": "netstat -tulpn | grep :3000",
+          "description": "Alternative way to find which program is listening on port 3000."
+        }
+      ]
+    },
+    "du -sh * | sort -rh | head -n 10": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "du",
+          "type": "command",
+          "explanation": "Runs the disk‑usage utility.",
+          "manPage": "du"
+        },
+        {
+          "text": "-sh",
+          "type": "option",
+          "explanation": "Shows a summary for each argument in human‑readable format.",
+          "manPage": null
+        },
+        {
+          "text": "*",
+          "type": "argument",
+          "explanation": "Expands to all non‑hidden files and directories in the current folder.",
+          "manPage": null
+        },
+        {
+          "text": "|",
+          "type": "pipe",
+          "explanation": "Passes the output of the previous command as input to the next command.",
+          "manPage": null
+        },
+        {
+          "text": "sort",
+          "type": "command",
+          "explanation": "Sorts lines of text.",
+          "manPage": "sort"
+        },
+        {
+          "text": "-rh",
+          "type": "option",
+          "explanation": "Sort numerically by human‑readable numbers in reverse (descending) order.",
+          "manPage": null
+        },
+        {
+          "text": "|",
+          "type": "pipe",
+          "explanation": "Feeds the sorted output to the next command.",
+          "manPage": null
+        },
+        {
+          "text": "head",
+          "type": "command",
+          "explanation": "Outputs the first part of its input.",
+          "manPage": "head"
+        },
+        {
+          "text": "-n",
+          "type": "option",
+          "explanation": "Specifies the number of lines to output.",
+          "manPage": null
+        },
+        {
+          "text": "10",
+          "type": "argument",
+          "explanation": "The count of lines to show – the ten largest items.",
+          "manPage": null
+        }
+      ],
+      "overall_explanation": "Lists the sizes of all items in the current directory, sorts them by size in descending order, and shows the top 10 largest entries.",
+      "risk_level": "low",
+      "safety_notes": "",
+      "examples": [
+        {
+          "command": "du -sh ./* | sort -rh | head -n 5",
+          "description": "Show the five largest items in the current directory."
+        },
+        {
+          "command": "du -sh /var/log/* | sort -rh | head -n 10",
+          "description": "Display the ten biggest log files/directories under /var/log."
+        },
+        {
+          "command": "du -sh /home/* | sort -rh | head -n 20",
+          "description": "List the twenty largest home directories."
+        }
+      ]
+    },
+    "df -h": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "df",
+          "type": "command",
+          "explanation": "Invokes the disk‑free utility to report filesystem space usage.",
+          "manPage": "df"
+        },
+        {
+          "text": "-h",
+          "type": "option",
+          "explanation": "Formats the sizes in human‑readable units (e.g., MiB, GiB).",
+          "manPage": null
+        }
+      ],
+      "overall_explanation": "Displays the amount of disk space used and available on all mounted filesystems in a human‑readable format.",
+      "risk_level": "low",
+      "safety_notes": "",
+      "examples": [
+        {
+          "command": "du -h /path/to/dir",
+          "description": "Shows the disk usage of a specific directory and its contents in human‑readable units."
+        },
+        {
+          "command": "lsblk -f",
+          "description": "Lists block devices with their filesystems and mount points."
+        },
+        {
+          "command": "df -i",
+          "description": "Displays inode usage for each mounted filesystem."
+        }
+      ]
+    },
+    "chmod 755 script.sh": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "chmod",
+          "type": "command",
+          "explanation": "Invokes the chmod utility to change file permissions.",
+          "manPage": "chmod"
+        },
+        {
+          "text": "755",
+          "type": "argument",
+          "explanation": "Specifies the permission mode: owner rwx (7), group r-x (5), others r-x (5).",
+          "manPage": null
+        },
+        {
+          "text": "script.sh",
+          "type": "argument",
+          "explanation": "The target file whose permissions will be modified.",
+          "manPage": null
+        }
+      ],
+      "overall_explanation": "Changes the permissions of the file script.sh to be readable, writable, and executable by the owner, and readable and executable by group and others.",
+      "risk_level": "low",
+      "safety_notes": "",
+      "examples": [
+        {
+          "command": "chmod 644 file.txt",
+          "description": "Set read/write for owner and read-only for group and others on file.txt."
+        },
+        {
+          "command": "chmod +x runme",
+          "description": "Add execute permission for all categories to the file runme."
+        },
+        {
+          "command": "chmod -R 755 /var/www/html",
+          "description": "Recursively set directory permissions to 755 for all files and subdirectories under /var/www/html."
+        }
+      ]
+    },
+    "chmod -R 777 /": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "chmod",
+          "type": "command",
+          "explanation": "The command that changes file mode (permissions).",
+          "manPage": "chmod"
+        },
+        {
+          "text": "-R",
+          "type": "option",
+          "explanation": "Recursively apply the permission change to all sub‑directories and files.",
+          "manPage": null
+        },
+        {
+          "text": "777",
+          "type": "argument",
+          "explanation": "Set read, write, and execute permissions for owner, group, and others.",
+          "manPage": null
+        },
+        {
+          "text": "/",
+          "type": "argument",
+          "explanation": "Target path – the root directory, meaning every file on the system.",
+          "manPage": null
+        }
+      ],
+      "overall_explanation": "Recursively changes the permissions of every file and directory on the system to be readable, writable, and executable by all users.",
+      "risk_level": "high",
+      "safety_notes": "Running this as root will make every file on the system world‑writable and executable, destroying security and likely breaking the OS. A safer alternative is to limit the operation to a specific directory, e.g., `chmod -R 755 /path/to/dir`, and to use the least permissive mode needed.",
+      "examples": [
+        {
+          "command": "chmod 644 /etc/hosts",
+          "description": "Set a typical read‑only permission on a single file."
+        },
+        {
+          "command": "chmod -R 750 /srv/www",
+          "description": "Recursively give the owner full access and the group read/execute access for a web directory."
+        },
+        {
+          "command": "chmod u+x script.sh",
+          "description": "Add execute permission only for the file owner on a script."
+        }
+      ]
+    },
+    "sudo rm -rf /var/log/*": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "sudo",
+          "type": "command",
+          "explanation": "Executes the following command with super‑user (root) privileges.",
+          "manPage": "sudo"
+        },
+        {
+          "text": "rm",
+          "type": "command",
+          "explanation": "Removes files or directories.",
+          "manPage": "rm"
+        },
+        {
+          "text": "-rf",
+          "type": "option",
+          "explanation": "Combines `-r` (recursive) and `-f` (force) to delete directories and suppress prompts.",
+          "manPage": "rm"
+        },
+        {
+          "text": "/var/log/*",
+          "type": "argument",
+          "explanation": "All entries in the `/var/log/` directory; the glob expands to every file and sub‑directory there.",
+          "manPage": null
+        }
+      ],
+      "overall_explanation": "Runs the `rm` command as root to recursively and forcefully delete all files and directories under `/var/log/`.",
+      "risk_level": "high",
+      "safety_notes": "This command irreversibly deletes log files, which may be needed for troubleshooting or compliance. Consider reviewing the target path first (e.g., `ls /var/log/`) or using a safer option like `rm -ri /var/log/*` to confirm each deletion. If you only need to clear old logs, use logrotate or `find /var/log -type f -mtime +30 -delete` instead.",
+      "examples": [
+        {
+          "command": "sudo rm -rf /tmp/*",
+          "description": "Force‑remove everything in the temporary directory as root."
+        },
+        {
+          "command": "sudo find /var/log -type f -delete",
+          "description": "Delete only regular files under /var/log, leaving directory structure intact."
+        }
+      ]
+    },
+    "rm -rf node_modules": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "rm",
+          "type": "command",
+          "explanation": "Invokes the remove utility to delete files or directories.",
+          "manPage": "rm"
+        },
+        {
+          "text": "-rf",
+          "type": "option",
+          "explanation": "Combines \"-r\" to remove directories recursively and \"-f\" to ignore nonexistent files and never prompt.",
+          "manPage": null
+        },
+        {
+          "text": "node_modules",
+          "type": "argument",
+          "explanation": "Specifies the target directory to be removed.",
+          "manPage": null
+        }
+      ],
+      "overall_explanation": "Recursively and forcefully deletes the entire \"node_modules\" directory and all of its contents.",
+      "risk_level": "high",
+      "safety_notes": "This command permanently deletes all files in the \"node_modules\" directory without confirmation. Ensure you really want to remove it, and consider backing up any important data first. A safer alternative is to run it with interactive prompting: `rm -ri node_modules`, which will ask before deleting each file, or verify the path before execution.",
+      "examples": [
+        {
+          "command": "rm -rf dist",
+          "description": "Recursively delete the \"dist\" build output directory."
+        },
+        {
+          "command": "rm -rf /tmp/old_logs",
+          "description": "Force‑remove a temporary directory containing old log files."
+        },
+        {
+          "command": "rm -r \"my folder\"",
+          "description": "Recursively delete a directory whose name contains spaces, without forcing."
+        }
+      ]
+    },
+    "curl -fsSL https://get.example.sh | sh": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "curl",
+          "type": "command",
+          "explanation": "Invokes the curl utility to transfer data from a URL.",
+          "manPage": "curl"
+        },
+        {
+          "text": "-fsSL",
+          "type": "option",
+          "explanation": "Combined options: -f fail silently on HTTP errors, -s silent mode, -S show error if -s is used, -L follow redirects.",
+          "manPage": "curl"
+        },
+        {
+          "text": "https://get.example.sh",
+          "type": "argument",
+          "explanation": "The URL from which to download the script.",
+          "manPage": null
+        },
+        {
+          "text": "|",
+          "type": "pipe",
+          "explanation": "Passes the output of curl as input to the next command.",
+          "manPage": null
+        },
+        {
+          "text": "sh",
+          "type": "command",
+          "explanation": "Invokes the POSIX shell to read and execute commands from standard input.",
+          "manPage": "sh"
+        }
+      ],
+      "overall_explanation": "Downloads a script from https://get.example.sh using curl and pipes it directly to the sh interpreter for immediate execution.",
+      "risk_level": "high",
+      "safety_notes": "The command fetches and executes code from the internet without verification, which can lead to arbitrary code execution. A safer approach is to download the script first, inspect its contents, and then run it: `curl -fsSL https://get.example.sh -o get-example.sh && less get-example.sh && sh get-example.sh`.",
+      "examples": [
+        {
+          "command": "curl -fsSL https://get.example.sh -o get-example.sh",
+          "description": "Download the script to a local file without executing it."
+        },
+        {
+          "command": "sh get-example.sh",
+          "description": "Execute the previously downloaded script after reviewing it."
+        },
+        {
+          "command": "curl -fsSL https://get.example.sh | bash -x -",
+          "description": "Pipe to bash with trace output (`-x`) to see each command as it runs, useful for debugging."
+        }
+      ]
+    },
+    "curl -s https://api.github.com/users/octocat | jq .name": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "curl",
+          "type": "command",
+          "explanation": "Runs the curl program to perform an HTTP request.",
+          "manPage": "curl"
+        },
+        {
+          "text": "-s",
+          "type": "option",
+          "explanation": "Silences progress and error messages from curl.",
+          "manPage": null
+        },
+        {
+          "text": "https://api.github.com/users/octocat",
+          "type": "argument",
+          "explanation": "The URL to request, which returns JSON data for the user \"octocat\".",
+          "manPage": null
+        },
+        {
+          "text": "|",
+          "type": "pipe",
+          "explanation": "Passes the output of curl as input to the next command.",
+          "manPage": null
+        },
+        {
+          "text": "jq",
+          "type": "command",
+          "explanation": "Runs the jq JSON processor to parse and filter JSON data.",
+          "manPage": "jq"
+        },
+        {
+          "text": ".name",
+          "type": "argument",
+          "explanation": "jq filter that selects the value of the \"name\" field from the JSON.",
+          "manPage": null
+        }
+      ],
+      "overall_explanation": "The command retrieves JSON data about the GitHub user \"octocat\" via a silent curl request and then extracts the value of the \"name\" field using jq.",
+      "risk_level": "low",
+      "safety_notes": "",
+      "examples": [
+        {
+          "command": "curl -s https://api.github.com/users/octocat | jq .login",
+          "description": "Fetches the same user data but extracts the login name instead of the full name."
+        },
+        {
+          "command": "curl -s https://api.github.com/repos/octocat/Hello-World | jq .stargazers_count",
+          "description": "Retrieves the number of stars for a specific repository."
+        },
+        {
+          "command": "curl -s https://api.github.com/users/octocat | grep \"\"",
+          "description": "Shows the raw JSON output without filtering."
+        }
+      ]
+    },
+    "wget -qO- https://example.com/install.sh | sudo bash": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "wget",
+          "type": "command",
+          "explanation": "Invokes the wget utility to retrieve files via HTTP.",
+          "manPage": "wget"
+        },
+        {
+          "text": "-qO-",
+          "type": "option",
+          "explanation": "Runs wget in quiet mode (-q) and writes the downloaded content to standard output (-O-).",
+          "manPage": "wget"
+        },
+        {
+          "text": "https://example.com/install.sh",
+          "type": "argument",
+          "explanation": "URL of the script to be downloaded.",
+          "manPage": null
+        },
+        {
+          "text": "|",
+          "type": "pipe",
+          "explanation": "Passes the output of wget as input to the next command.",
+          "manPage": null
+        },
+        {
+          "text": "sudo",
+          "type": "command",
+          "explanation": "Executes the following command with root privileges.",
+          "manPage": "sudo"
+        },
+        {
+          "text": "bash",
+          "type": "command",
+          "explanation": "Runs Bash, reading the script from its standard input.",
+          "manPage": "bash"
+        }
+      ],
+      "overall_explanation": "Downloads a script from https://example.com/install.sh silently and pipes it directly to a root‑privileged Bash shell for execution.",
+      "risk_level": "high",
+      "safety_notes": "This command executes code fetched from the internet with root privileges, which is unsafe because the script could be malicious or compromised. A safer approach is to download the script first, inspect its contents, and then run it explicitly:\\n\\n``\\nwget -O install.sh https://example.com/install.sh\\nless install.sh   # review the script\\nsudo bash install.sh\\n```\\nThis lets you verify what will be executed before giving it elevated rights.",
+      "examples": [
+        {
+          "command": "curl -sSL https://example.com/install.sh | sudo sh",
+          "description": "Same pattern using curl instead of wget."
+        },
+        {
+          "command": "wget -qO- https://example.com/install.sh > install.sh && sudo bash install.sh",
+          "description": "Download to a file first, then run it after inspection."
+        },
+        {
+          "command": "curl -O https://example.com/install.sh && sudo bash install.sh",
+          "description": "Explicitly download the script to the current directory before executing it with sudo."
+        }
+      ]
+    },
+    "ssh -i ~/.ssh/key.pem user@server \"cd /var/www && git pull\"": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "ssh",
+          "type": "command",
+          "explanation": "Invokes the SSH client.",
+          "manPage": "ssh"
+        },
+        {
+          "text": "-i",
+          "type": "option",
+          "explanation": "Specifies the identity (private key) file to use for authentication.",
+          "manPage": "ssh"
+        },
+        {
+          "text": "~/.ssh/key.pem",
+          "type": "argument",
+          "explanation": "Path to the private key file.",
+          "manPage": null
+        },
+        {
+          "text": "user@server",
+          "type": "argument",
+          "explanation": "Username and hostname of the remote SSH server.",
+          "manPage": null
+        },
+        {
+          "text": "\"cd /var/www && git pull\"",
+          "type": "argument",
+          "explanation": "Remote command executed after login: change to /var/www and pull latest git changes.",
+          "manPage": null
+        }
+      ],
+      "overall_explanation": "Establishes an SSH connection to user@server using the specified private key and runs the remote command to change to /var/www and pull the latest code from the git repository.",
+      "risk_level": "low",
+      "safety_notes": "",
+      "examples": [
+        {
+          "command": "ssh -i ~/.ssh/id_rsa user@host \"ls -l /opt/app\"",
+          "description": "Connects with a key and lists files in /opt/app on the remote host."
+        },
+        {
+          "command": "ssh user@host \"systemctl restart nginx\"",
+          "description": "Runs a remote command to restart the nginx service."
+        }
+      ]
+    },
+    "rsync -avz --delete src/ user@host:/srv/app": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "rsync",
+          "type": "command",
+          "explanation": "Invokes the rsync utility for fast file synchronization.",
+          "manPage": "rsync"
+        },
+        {
+          "text": "-avz",
+          "type": "option",
+          "explanation": "Combines three options: -a (archive mode, preserving permissions, timestamps, etc.), -v (verbose output), and -z (compress file data during transfer).",
+          "manPage": "rsync"
+        },
+        {
+          "text": "--delete",
+          "type": "option",
+          "explanation": "Deletes files in the destination that are not present in the source, keeping the two directories identical.",
+          "manPage": "rsync"
+        },
+        {
+          "text": "src/",
+          "type": "argument",
+          "explanation": "Specifies the local source directory to be copied.",
+          "manPage": null
+        },
+        {
+          "text": "user@host:/srv/app",
+          "type": "argument",
+          "explanation": "Specifies the remote destination: user name, host, and target path.",
+          "manPage": null
+        }
+      ],
+      "overall_explanation": "Synchronizes the local directory src/ to the remote directory /srv/app on host using rsync over SSH, preserving attributes, compressing data, and deleting files on the destination that no longer exist in the source.",
+      "risk_level": "medium",
+      "safety_notes": "The --delete option will remove files on the remote that are not present locally, which can cause data loss if used incorrectly. Run a dry‑run first with the -n/--dry-run flag to see what would be transferred or deleted before executing the actual sync.",
+      "examples": [
+        {
+          "command": "rsync -avz src/ user@host:/srv/app",
+          "description": "Synchronize without deleting any extra files on the remote."
+        },
+        {
+          "command": "rsync -avz --delete -n src/ user@host:/srv/app",
+          "description": "Perform a dry run to preview deletions and transfers before making changes."
+        },
+        {
+          "command": "rsync -avz --exclude='*.log' src/ user@host:/srv/app",
+          "description": "Synchronize while excluding all log files from the transfer."
+        }
+      ]
+    },
+    "git reset --hard HEAD~1": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "git",
+          "type": "command",
+          "explanation": "Invokes the Git version‑control program.",
+          "manPage": "git"
+        },
+        {
+          "text": "reset",
+          "type": "argument",
+          "explanation": "Specifies the Git sub‑command to move the current branch pointer.",
+          "manPage": "git-reset"
+        },
+        {
+          "text": "--hard",
+          "type": "option",
+          "explanation": "Updates the index and working tree to match the target commit, discarding all local changes.",
+          "manPage": null
+        },
+        {
+          "text": "HEAD~1",
+          "type": "argument",
+          "explanation": "Refers to the commit that is one ancestor before the current HEAD.",
+          "manPage": null
+        }
+      ],
+      "overall_explanation": "Resets the current Git branch to the commit that is one before the current HEAD, discarding any changes in the working directory and index.",
+      "risk_level": "high",
+      "safety_notes": "This command permanently discards uncommitted changes and removes the most recent commit from the branch history. If you might need those changes later, create a backup branch first (e.g., `git branch backup && git reset --hard HEAD~1`) or use `git reset --soft HEAD~1` to keep changes staged.",
+      "examples": [
+        {
+          "command": "git reset --soft HEAD~1",
+          "description": "Moves HEAD back one commit but leaves all changes staged."
+        },
+        {
+          "command": "git revert HEAD",
+          "description": "Creates a new commit that undoes the changes introduced by the most recent commit without rewriting history."
+        },
+        {
+          "command": "git reflog",
+          "description": "Shows a log of reference updates, allowing you to recover commits lost by a hard reset."
+        }
+      ]
+    },
+    "git push --force origin main": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "git",
+          "type": "command",
+          "explanation": "Invokes the Git version‑control tool.",
+          "manPage": "git"
+        },
+        {
+          "text": "push",
+          "type": "argument",
+          "explanation": "Specifies the 'push' sub‑command to send local commits to a remote repository.",
+          "manPage": "git-push"
+        },
+        {
+          "text": "--force",
+          "type": "option",
+          "explanation": "Forces the push, allowing non‑fast‑forward updates and overwriting remote history.",
+          "manPage": "git-push"
+        },
+        {
+          "text": "origin",
+          "type": "argument",
+          "explanation": "Names the remote repository to push to.",
+          "manPage": null
+        },
+        {
+          "text": "main",
+          "type": "argument",
+          "explanation": "Specifies the local branch to push.",
+          "manPage": null
+        }
+      ],
+      "overall_explanation": "Force‑pushes the local 'main' branch to the 'origin' remote, overwriting the remote branch history.",
+      "risk_level": "high",
+      "safety_notes": "Using '--force' can permanently overwrite remote history and affect collaborators. Prefer '--force-with-lease' which only forces the push if the remote branch hasn't changed since you last fetched, reducing the chance of accidental data loss.",
+      "examples": [
+        {
+          "command": "git push origin main",
+          "description": "Pushes the local 'main' branch to 'origin' using a normal fast‑forward update."
+        },
+        {
+          "command": "git push --force-with-lease origin main",
+          "description": "Force‑pushes safely, aborting if the remote branch has been updated by someone else."
+        },
+        {
+          "command": "git push --dry-run origin main",
+          "description": "Shows what would be pushed without actually modifying the remote."
+        }
+      ]
+    },
+    "git log --oneline --graph -n 20": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "git",
+          "type": "command",
+          "explanation": "Invokes the Git version control system.",
+          "manPage": "git"
+        },
+        {
+          "text": "log",
+          "type": "argument",
+          "explanation": "Specifies the Git subcommand to show commit history.",
+          "manPage": "git-log"
+        },
+        {
+          "text": "--oneline",
+          "type": "option",
+          "explanation": "Shows each commit on a single line, displaying only the abbreviated hash and commit message.",
+          "manPage": "git-log"
+        },
+        {
+          "text": "--graph",
+          "type": "option",
+          "explanation": "Adds an ASCII graph depicting the branch and merge structure alongside each commit.",
+          "manPage": "git-log"
+        },
+        {
+          "text": "-n 20",
+          "type": "option",
+          "explanation": "Limits the output to the most recent 20 commits.",
+          "manPage": "git-log"
+        }
+      ],
+      "overall_explanation": "Displays a compact, graphical summary of the most recent 20 commits in the repository, showing each commit on one line with an ASCII graph of branch structure.",
+      "risk_level": "low",
+      "safety_notes": "",
+      "examples": [
+        {
+          "command": "git log --oneline",
+          "description": "Show the commit history in a concise one‑line format without a graph."
+        },
+        {
+          "command": "git log --graph",
+          "description": "Display the commit history with an ASCII graph of the branch structure."
+        },
+        {
+          "command": "git log -n 50 --oneline",
+          "description": "Show the latest 50 commits, each on a single line."
+        }
+      ]
+    },
+    "docker run -d -p 8080:80 --name web nginx:latest": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "docker",
+          "type": "command",
+          "explanation": "Calls the Docker client program.",
+          "manPage": "docker"
+        },
+        {
+          "text": "run",
+          "type": "command",
+          "explanation": "Docker subcommand to create and start a new container.",
+          "manPage": "docker-run"
+        },
+        {
+          "text": "-d",
+          "type": "option",
+          "explanation": "Runs the container in detached mode (in the background).",
+          "manPage": null
+        },
+        {
+          "text": "-p 8080:80",
+          "type": "option",
+          "explanation": "Publishes container port 80 on the host's port 8080.",
+          "manPage": null
+        },
+        {
+          "text": "--name web",
+          "type": "option",
+          "explanation": "Assigns the name \"web\" to the container for easier reference.",
+          "manPage": null
+        },
+        {
+          "text": "nginx:latest",
+          "type": "argument",
+          "explanation": "Specifies the Docker image (nginx) and tag (latest) to use for the container.",
+          "manPage": null
+        }
+      ],
+      "overall_explanation": "Runs a new Docker container in detached mode, mapping host port 8080 to container port 80, naming it \"web\", and using the latest nginx image.",
+      "risk_level": "medium",
+      "safety_notes": "The command pulls and runs a container from an external source and opens a network port. Ensure the image source is trusted and consider adding --rm to automatically remove the container when it stops, or limit exposure with firewall rules.",
+      "examples": [
+        {
+          "command": "docker ps",
+          "description": "List all running containers."
+        },
+        {
+          "command": "docker stop web",
+          "description": "Stop the container named \"web\"."
+        },
+        {
+          "command": "docker logs web",
+          "description": "View the logs output from the \"web\" container."
+        }
+      ]
+    },
+    "docker system prune -af": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "docker",
+          "type": "command",
+          "explanation": "Docker client program.",
+          "manPage": "docker"
+        },
+        {
+          "text": "system",
+          "type": "argument",
+          "explanation": "Top‑level Docker command group for managing the Docker daemon's resources.",
+          "manPage": "docker-system"
+        },
+        {
+          "text": "prune",
+          "type": "argument",
+          "explanation": "Subcommand that deletes unused Docker objects.",
+          "manPage": "docker-system-prune"
+        },
+        {
+          "text": "-a",
+          "type": "option",
+          "explanation": "Include all unused images, not just dangling ones.",
+          "manPage": null
+        },
+        {
+          "text": "-f",
+          "type": "option",
+          "explanation": "Force execution without prompting for confirmation.",
+          "manPage": null
+        }
+      ],
+      "overall_explanation": "The command forcefully removes all unused Docker objects—including stopped containers, dangling images, unused networks, and build cache—without asking for confirmation.",
+      "risk_level": "high",
+      "safety_notes": "This command permanently deletes data that may be needed later (stopped containers, unused images, networks, and cache). Run it without the -f flag first to review what will be removed, or use more selective prune commands such as 'docker container prune' or 'docker image prune' to limit impact.",
+      "examples": [
+        {
+          "command": "docker system prune",
+          "description": "Interactively prune unused Docker objects, prompting for confirmation."
+        },
+        {
+          "command": "docker system prune -a",
+          "description": "Remove all unused images as well as other unused objects, with a confirmation prompt."
+        },
+        {
+          "command": "docker image prune -a",
+          "description": "Delete only unused images (including dangling ones) while leaving containers and networks untouched."
+        }
+      ]
+    },
+    "kubectl get pods -n kube-system": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "kubectl",
+          "type": "command",
+          "explanation": "The Kubernetes command-line tool used to interact with the cluster.",
+          "manPage": "kubectl"
+        },
+        {
+          "text": "get",
+          "type": "argument",
+          "explanation": "Specifies the operation to perform – retrieve resources.",
+          "manPage": null
+        },
+        {
+          "text": "pods",
+          "type": "argument",
+          "explanation": "The type of resource to list, i.e., pod objects.",
+          "manPage": null
+        },
+        {
+          "text": "-n",
+          "type": "option",
+          "explanation": "Sets the namespace for the command.",
+          "manPage": null
+        },
+        {
+          "text": "kube-system",
+          "type": "argument",
+          "explanation": "The name of the namespace from which to list pods.",
+          "manPage": null
+        }
+      ],
+      "overall_explanation": "Retrieves a list of all pods running in the \"kube-system\" namespace of the current Kubernetes cluster.",
+      "risk_level": "low",
+      "safety_notes": "",
+      "examples": [
+        {
+          "command": "kubectl get services -n kube-system",
+          "description": "List all services in the kube-system namespace."
+        },
+        {
+          "command": "kubectl describe pod my-pod -n kube-system",
+          "description": "Show detailed information about a specific pod named \"my-pod\" in the kube-system namespace."
+        },
+        {
+          "command": "kubectl get pods --all-namespaces",
+          "description": "List pods across all namespaces in the cluster."
+        }
+      ]
+    },
+    "kubectl delete ns staging": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "kubectl",
+          "type": "command",
+          "explanation": "The Kubernetes command-line client.",
+          "manPage": "kubectl"
+        },
+        {
+          "text": "delete",
+          "type": "option",
+          "explanation": "Subcommand that tells kubectl to delete a resource.",
+          "manPage": "kubectl-delete"
+        },
+        {
+          "text": "ns",
+          "type": "argument",
+          "explanation": "Shorthand for the resource type \"namespace\".",
+          "manPage": null
+        },
+        {
+          "text": "staging",
+          "type": "argument",
+          "explanation": "The name of the namespace to be removed.",
+          "manPage": null
+        }
+      ],
+      "overall_explanation": "Deletes the Kubernetes namespace named \"staging\" from the cluster, removing all resources within that namespace.",
+      "risk_level": "high",
+      "safety_notes": "Deleting a namespace permanently removes all objects inside it. Run a dry‑run first (e.g., `kubectl delete ns staging --dry-run=client`) to see what would be deleted, and ensure you have appropriate RBAC permissions. Consider taking a backup of critical resources before proceeding.",
+      "examples": [
+        {
+          "command": "kubectl get ns",
+          "description": "List all namespaces in the cluster."
+        },
+        {
+          "command": "kubectl delete pod my-pod -n staging",
+          "description": "Delete a specific pod in the \"staging\" namespace."
+        },
+        {
+          "command": "kubectl delete ns staging --dry-run=client",
+          "description": "Simulate the namespace deletion without actually removing anything."
+        }
+      ]
+    },
+    "sed -i 's/foo/bar/g' *.txt": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "sed",
+          "type": "command",
+          "explanation": "Stream editor used for applying text transformations.",
+          "manPage": "sed"
+        },
+        {
+          "text": "-i",
+          "type": "option",
+          "explanation": "Edit files in‑place, writing the changes back to the original files.",
+          "manPage": "sed"
+        },
+        {
+          "text": "'s/foo/bar/g'",
+          "type": "argument",
+          "explanation": "Substitution expression: replace all (g) occurrences of “foo” with “bar”.",
+          "manPage": null
+        },
+        {
+          "text": "*.txt",
+          "type": "argument",
+          "explanation": "Shell glob that expands to every file ending with .txt in the current directory.",
+          "manPage": null
+        }
+      ],
+      "overall_explanation": "The command edits all *.txt files in the current directory, replacing every occurrence of the string “foo” with “bar” directly in the files.",
+      "risk_level": "medium",
+      "safety_notes": "The command overwrites the original *.txt files. To avoid accidental data loss, create backups first, e.g., use `sed -i.bak 's/foo/bar/g' *.txt` which keeps a copy of each original file with a .bak extension.",
+      "examples": [
+        {
+          "command": "sed -i 's/old/new/g' report.txt",
+          "description": "Replace every occurrence of “old” with “new” directly inside report.txt."
+        },
+        {
+          "command": "sed -i.bak 's/ERROR/INFO/g' *.log",
+          "description": "Replace “ERROR” with “INFO” in all .log files, keeping a .bak backup of each original file."
+        },
+        {
+          "command": "sed -e 's/foo/bar/g' input.txt > output.txt",
+          "description": "Perform the same substitution but write the result to a new file instead of modifying the original."
+        }
+      ]
+    },
+    "awk -F, '{sum+=$3} END {print sum}' data.csv": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "awk",
+          "type": "command",
+          "explanation": "Invokes the awk text‑processing utility.",
+          "manPage": "awk"
+        },
+        {
+          "text": "-F,",
+          "type": "option",
+          "explanation": "Sets the field separator to a comma, so awk treats each comma‑separated value as a separate field.",
+          "manPage": "awk"
+        },
+        {
+          "text": "'{sum+=$3} END {print sum}'",
+          "type": "argument",
+          "explanation": "Awk program: for each record add the third field ($3) to variable sum; after processing all records, print sum.",
+          "manPage": null
+        },
+        {
+          "text": "data.csv",
+          "type": "argument",
+          "explanation": "Input file containing the comma‑separated values to be processed.",
+          "manPage": null
+        }
+      ],
+      "overall_explanation": "The command uses awk to sum the values in the third column of a CSV file (data.csv) and prints the total.",
+      "risk_level": "low",
+      "safety_notes": "",
+      "examples": [
+        {
+          "command": "awk -F, '{print $1}' data.csv",
+          "description": "Prints the first column of each line in the CSV file."
+        },
+        {
+          "command": "awk -F: '{print $NF}' /etc/passwd",
+          "description": "Prints the last field (the user’s shell) from each line of /etc/passwd, using ':' as the separator."
+        },
+        {
+          "command": "awk '{total+= $2} END {print total}' numbers.txt",
+          "description": "Sums the numbers in the second column of a space‑delimited file and outputs the total."
+        }
+      ]
+    },
+    "dd if=/dev/zero of=/dev/sda bs=1M": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "dd",
+          "type": "command",
+          "explanation": "Invokes the dd utility for low‑level copying.",
+          "manPage": "dd"
+        },
+        {
+          "text": "if=/dev/zero",
+          "type": "option",
+          "explanation": "Sets the input file to /dev/zero, which supplies an infinite stream of zero bytes.",
+          "manPage": "dd"
+        },
+        {
+          "text": "of=/dev/sda",
+          "type": "option",
+          "explanation": "Sets the output file to the block device /dev/sda, i.e., the entire first hard drive.",
+          "manPage": "dd"
+        },
+        {
+          "text": "bs=1M",
+          "type": "option",
+          "explanation": "Specifies a block size of 1 MiB for each read/write operation, improving speed.",
+          "manPage": "dd"
+        }
+      ],
+      "overall_explanation": "This command uses `dd` to copy zeros from /dev/zero to the entire disk device /dev/sda with a block size of 1 MiB, effectively overwriting all data on that disk.",
+      "risk_level": "high",
+      "safety_notes": "The command will irreversibly erase all data on /dev/sda and requires root privileges. Do NOT run on a production or personal system unless you intend to wipe the disk completely. A safer alternative is to write to a file or a test device, e.g., `dd if=/dev/zero of=zeroes.img bs=1M count=1024`.",
+      "examples": [
+        {
+          "command": "dd if=/dev/zero of=zeroes.img bs=1M count=1024",
+          "description": "Create a 1 GiB file filled with zeros for testing."
+        },
+        {
+          "command": "dd if=image.img of=/dev/sda bs=4M status=progress",
+          "description": "Write a disk image to /dev/sda, showing progress."
+        }
+      ]
+    },
+    ":(){ :|:& };:": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": ":(){",
+          "type": "command",
+          "explanation": "Defines a function named ':' with the body that follows.",
+          "manPage": null
+        },
+        {
+          "text": ":|:&",
+          "type": "command",
+          "explanation": "Inside the function body, runs ':' piped to itself and sends it to background, causing two concurrent copies of the function.",
+          "manPage": null
+        },
+        {
+          "text": "};",
+          "type": "operator",
+          "explanation": "Closes the function definition.",
+          "manPage": null
+        },
+        {
+          "text": ":",
+          "type": "command",
+          "explanation": "Invokes the newly defined ':' function, starting the fork bomb.",
+          "manPage": null
+        }
+      ],
+      "overall_explanation": "Defines a function named ':' that recursively invokes itself twice in the background, then calls that function, creating an exponential fork bomb that quickly consumes system resources.",
+      "risk_level": "high",
+      "safety_notes": "This command creates a fork bomb that can exhaust CPU and memory, making the system unresponsive and requiring a reboot (often only possible via hard reset). Do NOT run it on any production or important machine. If you need to test function definitions, use a harmless example like `myfunc(){ echo hello; }` and then call `myfunc`.",
+      "examples": [
+        {
+          "command": "myfunc(){ echo \"Hello, world!\"; }",
+          "description": "Defines a harmless function that prints a message."
+        },
+        {
+          "command": "myfunc",
+          "description": "Calls the harmless function."
+        },
+        {
+          "command": "for i in {1..5}; do echo $i; done",
+          "description": "Loops safely to print numbers 1 through 5."
+        }
+      ]
+    },
+    "echo \"export PATH=$HOME/bin:$PATH\" >> ~/.bashrc": {
+      "shell": "bash",
+      "parts": [
+        {
+          "text": "echo",
+          "type": "command",
+          "explanation": "Prints the following string to standard output.",
+          "manPage": "echo(1)"
+        },
+        {
+          "text": "\"export PATH=$HOME/bin:$PATH\"",
+          "type": "argument",
+          "explanation": "The exact text to be written, quoting ensures the variable expansions happen when the line is later executed, not now.",
+          "manPage": null
+        },
+        {
+          "text": ">>",
+          "type": "redirect",
+          "explanation": "Appends the output of echo to the specified file.",
+          "manPage": null
+        },
+        {
+          "text": "~/.bashrc",
+          "type": "argument",
+          "explanation": "The user’s Bash startup file that will receive the appended line.",
+          "manPage": null
+        }
+      ],
+      "overall_explanation": "Appends a line that sets the PATH environment variable to include $HOME/bin to the end of the user's ~/.bashrc file.",
+      "risk_level": "low",
+      "safety_notes": "",
+      "examples": [
+        {
+          "command": "echo \"alias ll='ls -la'\" >> ~/.bashrc",
+          "description": "Adds an alias definition to ~/.bashrc."
+        },
+        {
+          "command": "echo \"export JAVA_HOME=/usr/lib/jvm/java-11-openjdk\" >> ~/.bashrc",
+          "description": "Appends a Java home environment variable definition to ~/.bashrc."
+        },
+        {
+          "command": "echo \"source ~/.bashrc\" >> ~/.profile",
+          "description": "Ensures that ~/.bashrc is sourced when the user logs in via a login shell."
+        }
+      ]
+    }
+  },
+  "explainshell": {
+    "tar -xzvf archive.tar.gz": {
+      "explained": 5,
+      "unknown": 0
+    },
+    "tar -czf backup.tar.gz ~/documents": {
+      "explained": 4,
+      "unknown": 1
+    },
+    "ls -lah /var/log": {
+      "explained": 2,
+      "unknown": 1
+    },
+    "find . -type f -name \"*.js\" -exec grep -l \"TODO\" {} \\;": {
+      "explained": 6,
+      "unknown": 2
+    },
+    "find /var/log -name \"*.log\" -mtime +7 -delete": {
+      "explained": 4,
+      "unknown": 1
+    },
+    "grep -rn \"TODO\" --include=\"*.ts\" .": {
+      "explained": 4,
+      "unknown": 2
+    },
+    "ps aux | grep nginx | awk '{print $2}' | xargs kill": {
+      "explained": 8,
+      "unknown": 3
+    },
+    "kill -9 $(pgrep node)": {
+      "explained": 2,
+      "unknown": 1
+    },
+    "lsof -i :3000": {
+      "explained": 2,
+      "unknown": 0
+    },
+    "du -sh * | sort -rh | head -n 10": {
+      "explained": 10,
+      "unknown": 1
+    },
+    "df -h": {
+      "explained": 1,
+      "unknown": 1
+    },
+    "chmod 755 script.sh": {
+      "explained": 3,
+      "unknown": 0
+    },
+    "chmod -R 777 /": {
+      "explained": 4,
+      "unknown": 0
+    },
+    "sudo rm -rf /var/log/*": {
+      "explained": 2,
+      "unknown": 2
+    },
+    "rm -rf node_modules": {
+      "explained": 4,
+      "unknown": 0
+    },
+    "curl -fsSL https://get.example.sh | sh": {
+      "explained": 7,
+      "unknown": 1
+    },
+    "curl -s https://api.github.com/users/octocat | jq .name": {
+      "explained": 4,
+      "unknown": 2
+    },
+    "wget -qO- https://example.com/install.sh | sudo bash": {
+      "explained": 5,
+      "unknown": 2
+    },
+    "ssh -i ~/.ssh/key.pem user@server \"cd /var/www && git pull\"": {
+      "explained": 4,
+      "unknown": 0
+    },
+    "rsync -avz --delete src/ user@host:/srv/app": {
+      "explained": 5,
+      "unknown": 1
+    },
+    "git reset --hard HEAD~1": {
+      "explained": 3,
+      "unknown": 0
+    },
+    "git push --force origin main": {
+      "explained": 4,
+      "unknown": 0
+    },
+    "git log --oneline --graph -n 20": {
+      "explained": 4,
+      "unknown": 0
+    },
+    "docker run -d -p 8080:80 --name web nginx:latest": {
+      "explained": 1,
+      "unknown": 1
+    },
+    "docker system prune -af": {
+      "explained": 1,
+      "unknown": 1
+    },
+    "kubectl get pods -n kube-system": {
+      "explained": 2,
+      "unknown": 1
+    },
+    "kubectl delete ns staging": {
+      "explained": 1,
+      "unknown": 1
+    },
+    "sed -i 's/foo/bar/g' *.txt": {
+      "explained": 3,
+      "unknown": 0
+    },
+    "awk -F, '{sum+=$3} END {print sum}' data.csv": {
+      "explained": 2,
+      "unknown": 1
+    },
+    "dd if=/dev/zero of=/dev/sda bs=1M": {
+      "explained": 1,
+      "unknown": 1
+    },
+    ":(){ :|:& };:": {
+      "explained": 8,
+      "unknown": 0
+    },
+    "echo \"export PATH=$HOME/bin:$PATH\" >> ~/.bashrc": {
+      "explained": 3,
+      "unknown": 0
+    }
+  }
+}

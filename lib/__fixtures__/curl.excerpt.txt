@@ -1,0 +1,26 @@
+NAME
+       curl - transfer a URL
+
+
+OPTIONS
+       -f, --fail
+              (HTTP) Fail with error code 22 and with no response body output
+              at all for HTTP transfers returning HTTP response codes at 400
+              or greater.
+
+       -s, --silent
+              Silent or quiet mode. Do not show progress meter, note messages,
+              warning messages or error messages. Makes curl mute. It still
+              outputs the data you ask for, potentially even to the
+              terminal/stdout unless you redirect it.
+
+       -S, --show-error
+              When used with --silent, it makes curl show an error message if
+              it fails.
+
+       -L, --location
+              (HTTP) If the server reports that the requested page has moved
+              to a different location (indicated with a Location: header and a
+              3XX response code), this option makes curl redo the request to
+              the new place. If used together with --show-headers or --head,
+              headers from all requested pages are shown.

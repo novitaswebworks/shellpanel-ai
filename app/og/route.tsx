@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og"
 import { commandTester } from "@/lib/command-tester"
+import { serverAnalyzer } from "@/lib/shell-parser.server"
 import { tokenize, type TokenType } from "@/lib/tokenize"
 
 // Preview card for shared links: the command, colour-coded, plus the local risk level.
@@ -14,11 +15,12 @@ const COLORS: Record<TokenType, string> = {
 }
 const RISK_COLOR = { low: "#6ee7a0", medium: "#f3c56b", high: "#f58a8a", critical: "#ff5c5c" } as const
 
-export function GET(request: Request) {
+export async function GET(request: Request) {
   const raw = new URL(request.url).searchParams.get("c")?.trim() ?? ""
   const command = raw.length > 140 ? `${raw.slice(0, 137)}…` : raw
-  const risk = commandTester.testCommand(raw).riskLevel
-  const tokens = tokenize(command).filter((t) => t.type !== "text")
+  const analyze = await serverAnalyzer().catch(() => null) // fall back to regex tokens if WASM fails
+  const risk = commandTester.testCommand(raw, analyze?.(raw)?.commands).riskLevel
+  const tokens = (analyze?.(command)?.tokens ?? tokenize(command)).filter((t) => t.type !== "text" && t.text.trim())
 
   return new ImageResponse(
     (
