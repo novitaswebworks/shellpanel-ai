@@ -24,6 +24,6 @@ export default function manifest(): MetadataRoute.Manifest {
       { name: "Write a command", short_name: "Write", url: "/?mode=write&source=shortcut", icons: [{ src: "/icons/192.png", sizes: "192x192" }] },
     ],
     // Android: share text from any app (a README, a chat) straight into ShellPanel
-    share_target: { action: "/", method: "GET", params: { text: "c" } },
+    share_target: { action: "/", method: "GET", enctype: "application/x-www-form-urlencoded", params: { text: "c" } },
   }
 }
