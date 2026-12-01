@@ -20,7 +20,7 @@ Welcome to the AI ShellPanel wiki! This comprehensive guide covers everything yo
 
 AI ShellPanel is an intelligent web application that provides detailed explanations and analysis of shell commands using AI technology. Built with Next.js and TypeScript, it helps developers understand complex Linux/Unix commands, learn shell scripting, and master terminal operations with confidence.
 
-**Live Demo**: [https://shellpanel.novitaswebworks.in/](https://shellpanel.novitaswebworks.in/)
+**Live Demo**: [https://shellpanel.novitasweb.works/](https://shellpanel.novitasweb.works/)
 
 ## ✨ Features
 
