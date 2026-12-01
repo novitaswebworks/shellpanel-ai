@@ -1,4 +1,4 @@
-import type { CommandPart } from "@/lib/explain-schema"
+import type { CommandPart, Explanation } from "@/lib/explain-schema"
 
 export interface CommandHistoryItem {
   id: string
@@ -10,17 +10,22 @@ export interface CommandHistoryItem {
   timestamp: number
   isFavorite: boolean
   tags: string[]
+  // absent on entries saved before these fields existed
+  shell?: Explanation["shell"]
+  risk_level?: Explanation["risk_level"]
 }
 
+const HISTORY_EVENT = "shellpanel:history"
+const STORAGE_KEY = "shell-panel-command-history"
+
 class CommandHistoryManager {
-  private readonly STORAGE_KEY = 'shell-panel-command-history'
   private readonly MAX_HISTORY = 100
 
   getHistory(): CommandHistoryItem[] {
     if (typeof window === 'undefined') return []
     
     try {
-      const stored = localStorage.getItem(this.STORAGE_KEY)
+      const stored = localStorage.getItem(STORAGE_KEY)
       return stored ? JSON.parse(stored) : []
     } catch (error) {
       console.error('Failed to load command history:', error)
@@ -120,7 +125,8 @@ class CommandHistoryManager {
 
   private saveHistory(history: CommandHistoryItem[]): void {
     try {
-      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(history))
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(history))
+      window.dispatchEvent(new Event(HISTORY_EVENT))
     } catch (error) {
       console.error('Failed to save command history:', error)
     }
@@ -128,3 +134,14 @@ class CommandHistoryManager {
 }
 
 export const commandHistory = new CommandHistoryManager()
+
+// For useSyncExternalStore: the raw stored string is a stable snapshot (same string → no re-render).
+export function subscribeHistory(onChange: () => void) {
+  window.addEventListener(HISTORY_EVENT, onChange)
+  window.addEventListener("storage", onChange) // other tabs
+  return () => {
+    window.removeEventListener(HISTORY_EVENT, onChange)
+    window.removeEventListener("storage", onChange)
+  }
+}
+export const historySnapshot = () => localStorage.getItem(STORAGE_KEY)

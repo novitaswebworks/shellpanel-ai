@@ -2,7 +2,7 @@
 
 import { useMemo } from "react"
 import { AlertTriangle, ShieldCheck, ShieldAlert } from "lucide-react"
-import { commandTester } from "@/lib/command-tester"
+import { commandTester, maxRisk, type RiskLevel } from "@/lib/command-tester"
 import { cn } from "@/lib/utils"
 
 const RISK = {
@@ -12,11 +12,11 @@ const RISK = {
   critical: { label: "Critical", tone: "text-destructive", Icon: ShieldAlert },
 } as const
 
-/** Compact pill for the terminal title bar — instant, local, no AI call. */
-export function RiskBadge({ command }: { command: string }) {
+/** Compact pill for the terminal title bar: instant local check, upgraded by the AI's verdict once available. */
+export function RiskBadge({ command, aiRisk }: { command: string; aiRisk?: RiskLevel }) {
   const result = useMemo(() => (command.trim() ? commandTester.testCommand(command) : null), [command])
   if (!result) return null
-  const { label, tone, Icon } = RISK[result.riskLevel]
+  const { label, tone, Icon } = RISK[maxRisk(result.riskLevel, aiRisk)]
   return (
     <span className={cn("inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider", tone)}>
       <Icon className="size-3.5" />
@@ -27,15 +27,18 @@ export function RiskBadge({ command }: { command: string }) {
 
 interface CommandTesterProps {
   command: string
+  aiRisk?: RiskLevel
   aiSafetyNotes?: string
   onUseAlternative?: (command: string) => void
 }
 
-export function CommandTester({ command, aiSafetyNotes, onUseAlternative }: CommandTesterProps) {
+export function CommandTester({ command, aiRisk, aiSafetyNotes, onUseAlternative }: CommandTesterProps) {
   const result = useMemo(() => (command.trim() ? commandTester.testCommand(command) : null), [command])
   if (!result) return null
-  const { label, tone, Icon } = RISK[result.riskLevel]
-  const danger = result.riskLevel === "high" || result.riskLevel === "critical"
+  // show the worse of the local pattern check and the AI's assessment
+  const level = maxRisk(result.riskLevel, aiRisk)
+  const { label, tone, Icon } = RISK[level]
+  const danger = level === "high" || level === "critical"
 
   return (
     <section

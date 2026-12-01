@@ -1,25 +1,23 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useMemo, useState, useSyncExternalStore } from "react"
 import { formatDistanceToNow } from "date-fns"
 import { Search, Star, Trash2 } from "lucide-react"
-import { commandHistory, type CommandHistoryItem } from "@/lib/command-history"
+import { commandHistory, historySnapshot, subscribeHistory, type CommandHistoryItem } from "@/lib/command-history"
 import { cn } from "@/lib/utils"
 
 interface CommandHistoryProps {
   onSelectCommand?: (item: CommandHistoryItem) => void
-  /** bump to reload from localStorage after a new analysis */
-  refreshKey?: number
   className?: string
 }
 
-export function CommandHistory({ onSelectCommand, refreshKey, className }: CommandHistoryProps) {
-  const [history, setHistory] = useState<CommandHistoryItem[]>([])
+export function CommandHistory({ onSelectCommand, className }: CommandHistoryProps) {
+  // re-renders whenever history changes, in this tab or another one
+  const raw = useSyncExternalStore(subscribeHistory, historySnapshot, () => null)
+  const history = useMemo(() => (raw ? commandHistory.getHistory() : []), [raw])
   const [query, setQuery] = useState("")
   const [favoritesOnly, setFavoritesOnly] = useState(false)
 
-  const reload = () => setHistory(commandHistory.getHistory())
-  useEffect(reload, [refreshKey])
 
   const q = query.toLowerCase()
   const items = history.filter(
@@ -50,7 +48,6 @@ export function CommandHistory({ onSelectCommand, refreshKey, className }: Comma
               onClick={() => {
                 if (confirm("Clear all history?")) {
                   commandHistory.clearHistory()
-                  reload()
                 }
               }}
               aria-label="Clear history"
@@ -92,7 +89,6 @@ export function CommandHistory({ onSelectCommand, refreshKey, className }: Comma
               <button
                 onClick={() => {
                   commandHistory.toggleFavorite(item.id)
-                  reload()
                 }}
                 aria-label={item.isFavorite ? "Unstar" : "Star"}
                 aria-pressed={item.isFavorite}

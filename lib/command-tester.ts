@@ -1,7 +1,42 @@
+export type RiskLevel = 'low' | 'medium' | 'high' | 'critical'
+
+const RISK_ORDER: RiskLevel[] = ['low', 'medium', 'high', 'critical']
+
+/** The more severe of two risk levels (undefined is ignored). */
+export function maxRisk(a: RiskLevel, b?: RiskLevel | null): RiskLevel {
+  return b && RISK_ORDER.indexOf(b) > RISK_ORDER.indexOf(a) ? b : a
+}
+
+interface RiskRule {
+  test: RegExp
+  level: RiskLevel
+  warning: string
+}
+
+// Whole-command patterns that word lists can't see. Order doesn't matter: the worst level wins.
+const RULES: RiskRule[] = [
+  { test: /:\(\)\s*\{[^}]*:\s*\|\s*:[^}]*&[^}]*\}\s*;?\s*:/, level: 'critical', warning: 'Fork bomb: spawns processes until the machine freezes' },
+  { test: /(>|\bof=)\s*\/dev\/(sd|hd|vd|xvd|nvme|mmcblk|disk)\w*/, level: 'critical', warning: 'Writes directly to a disk device, destroying its data' },
+  { test: /(curl|wget)\b[^|]*\|\s*(sudo\s+)?(ba|z)?sh\b/, level: 'critical', warning: 'Downloads a script and executes it without letting you read it first' },
+  { test: /\b(iwr|irm|invoke-webrequest|invoke-restmethod|curl|wget)\b[^|]*\|\s*(iex|invoke-expression)\b/i, level: 'critical', warning: 'Downloads a script and executes it without letting you read it first' },
+  { test: /\b(drop\s+(database|table|schema)|truncate\s+table)\b/i, level: 'critical', warning: 'Deletes a database, schema or table' },
+  { test: /\s(-\w*[rR]\w*|--recursive)\b.*\s\/\*?(\s|$)/, level: 'critical', warning: 'Acts recursively on the root filesystem' },
+  { test: /\bterraform\s+destroy\b/, level: 'critical', warning: 'Destroys all infrastructure in this Terraform state' },
+  { test: /\b(format-volume|clear-disk|initialize-disk)\b/i, level: 'critical', warning: 'Erases a disk or volume' },
+  { test: /\bremove-item\b.*-recurse\b/i, level: 'critical', warning: 'Recursively deletes files — there is no undo' },
+  { test: /\bgit\s+(reset\s+--hard|clean\s+-\w*f|checkout\s+--\s|restore\s+\.)/, level: 'high', warning: 'Discards uncommitted git changes permanently' },
+  { test: /\bgit\s+push\b.*\s(--force\b|-f\b)/, level: 'high', warning: 'Force-push can overwrite commits other people have pulled' },
+  { test: /\b(kubectl\s+delete|helm\s+(uninstall|delete))\b/, level: 'high', warning: 'Deletes cluster resources' },
+  { test: /\bdocker\s+(system|volume|image|container)\s+prune\b/, level: 'high', warning: 'Permanently deletes Docker data' },
+  { test: /\bfind\b.*\s-delete\b/, level: 'high', warning: 'find -delete removes every match immediately — run without -delete first' },
+  { test: /\b(mv|cp)\b.*\s\/dev\/null\s*$/, level: 'high', warning: 'Moving or copying into /dev/null throws the data away' },
+  { test: /\b(stop-process|set-executionpolicy)\b/i, level: 'high', warning: 'Stops processes or weakens script security' },
+]
+
 export interface CommandTestResult {
   command: string
   isSafe: boolean
-  riskLevel: 'low' | 'medium' | 'high' | 'critical'
+  riskLevel: RiskLevel
   warnings: string[]
   mockOutput?: string
   explanation: string
@@ -107,7 +142,7 @@ tmpfs             816896       0    816896   0% /dev/shm`,
     const baseCommand = tokens[0].toLowerCase()
     
     const warnings: string[] = []
-    let riskLevel: 'low' | 'medium' | 'high' | 'critical' = 'low'
+    let riskLevel: RiskLevel = 'low'
     let isSafe = true
 
     // Check every word, not just the first: `... | xargs kill` and `sudo rm` hide the dangerous part
@@ -123,11 +158,20 @@ tmpfs             816896       0    816896   0% /dev/shm`,
       }
     }
 
-    // Piping downloaded content straight into a shell runs unreviewed code
-    if (/(curl|wget)\b[^|]*\|\s*(sudo\s+)?(ba|z)?sh\b/.test(trimmed)) {
+    for (const rule of RULES) {
+      if (rule.test.test(trimmed) && !warnings.includes(rule.warning)) {
+        isSafe = false
+        riskLevel = maxRisk(riskLevel, rule.level)
+        warnings.push(rule.warning)
+      }
+    }
+
+    // `cmd file > file`: the shell truncates the file before cmd reads it
+    const sameFile = trimmed.match(/\s([\w./~-]+)\s.*(?<![>&\d])>\s*\1(\s|$)/)
+    if (sameFile) {
       isSafe = false
-      riskLevel = 'critical'
-      warnings.push('Downloads a script and executes it without letting you read it first')
+      riskLevel = maxRisk(riskLevel, 'high')
+      warnings.push(`'${sameFile[1]}' is emptied before it is read — the output will be blank`)
     }
 
     // Check for dangerous flags

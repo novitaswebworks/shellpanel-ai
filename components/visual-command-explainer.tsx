@@ -10,12 +10,18 @@ export type { CommandPart }
 const TYPES = new Set(["command", "option", "argument", "pipe", "redirect", "operator"])
 const tokVar = (type: string) => `var(--tok-${TYPES.has(type) ? type : "argument"})`
 
+const manUrl = (name: string, shell?: string) =>
+  shell === "powershell" || /^[A-Z][a-z]+-[A-Z]/.test(name)
+    ? `https://learn.microsoft.com/en-us/search/?terms=${encodeURIComponent(name)}`
+    : `https://man.archlinux.org/search?q=${encodeURIComponent(name)}&go=Go`
+
 interface VisualCommandExplainerProps {
   command: string
   parts: CommandPart[]
+  shell?: string
 }
 
-export function VisualCommandExplainer({ command, parts }: VisualCommandExplainerProps) {
+export function VisualCommandExplainer({ command, parts, shell }: VisualCommandExplainerProps) {
   const [active, setActive] = useState<number | null>(null)
   const [copied, setCopied] = useState(false)
 
@@ -87,7 +93,14 @@ export function VisualCommandExplainer({ command, parts }: VisualCommandExplaine
             <div className="text-sm leading-relaxed text-foreground/85">
               {part.explanation}
               {part.manPage && (
-                <span className="mt-1 block font-mono text-xs text-muted-foreground">man {part.manPage}</span>
+                <a
+                  href={manUrl(part.manPage, shell)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-1 inline-block font-mono text-xs text-muted-foreground underline-offset-4 hover:text-accent-ink hover:underline"
+                >
+                  {shell === "powershell" ? "docs" : "man"} {part.manPage} ↗
+                </a>
               )}
             </div>
           </li>
