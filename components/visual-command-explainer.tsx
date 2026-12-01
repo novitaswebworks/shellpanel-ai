@@ -97,7 +97,7 @@ export function VisualCommandExplainer({ command, parts, shell }: VisualCommandE
                   href={manUrl(part.manPage, shell)}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-1 inline-block font-mono text-xs text-muted-foreground underline-offset-4 hover:text-accent-ink hover:underline"
+                  className="mt-1 block w-fit font-mono text-xs text-muted-foreground underline-offset-4 hover:text-accent-ink hover:underline"
                 >
                   {shell === "powershell" ? "docs" : "man"} {part.manPage} ↗
                 </a>
