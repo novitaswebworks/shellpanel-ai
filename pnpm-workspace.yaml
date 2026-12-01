@@ -1,0 +1,9 @@
+# pnpm no longer reads the "pnpm" field in package.json — settings live here.
+overrides:
+  cookie: ^0.7.2
+  esbuild: ^0.25.0
+
+allowBuilds:
+  "@tailwindcss/oxide": true
+  esbuild: true
+  sharp: false
