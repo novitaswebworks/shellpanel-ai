@@ -61,6 +61,9 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
   },
   alternates: { canonical: "/" },
+  // iOS home-screen app: full-screen, status bar over the dark header
+  appleWebApp: { capable: true, title: "ShellPanel", statusBarStyle: "black-translucent" },
+  formatDetection: { telephone: false },
   category: "technology",
 }
 

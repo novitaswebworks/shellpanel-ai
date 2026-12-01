@@ -3,14 +3,15 @@
 import { CommandHistory } from "@/components/command-history"
 import { CommandTester, RiskBadge } from "@/components/command-tester"
 import { ExplanationFeedback } from "@/components/explanation-feedback"
+import { useInstallPrompt, useOnline, useServiceWorker } from "@/components/pwa"
 import { SyntaxHighlighter } from "@/components/syntax-highlighter"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { VisualCommandExplainer } from "@/components/visual-command-explainer"
 import type { Explanation, TargetShell } from "@/lib/explain-schema"
 import { MAX_COMMAND_LENGTH } from "@/lib/site"
 import { FAQ } from "@/lib/faq"
-import { commandHistory } from "@/lib/command-history"
-import { ArrowRight, ArrowUpRight, Check, CornerDownLeft, Github, Link2, TriangleAlert } from "lucide-react"
+import { commandHistory, type CommandHistoryItem } from "@/lib/command-history"
+import { ArrowRight, ArrowUpRight, Check, CornerDownLeft, Download, Github, Link2, TriangleAlert, WifiOff } from "lucide-react"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 
@@ -49,8 +50,8 @@ const CATEGORIES = [
 
 type Mode = "explain" | "write"
 
-export function ShellExplainer({ initialCommand = "" }: { initialCommand?: string }) {
-  const [mode, setMode] = useState<Mode>("explain")
+export function ShellExplainer({ initialCommand = "", initialMode = "explain" }: { initialCommand?: string; initialMode?: Mode }) {
+  const [mode, setMode] = useState<Mode>(initialMode)
   const [task, setTask] = useState("")
   const [targetShell, setTargetShell] = useState<TargetShell>("bash")
   const [genNote, setGenNote] = useState("")
@@ -64,6 +65,25 @@ export function ShellExplainer({ initialCommand = "" }: { initialCommand?: strin
   const inputRef = useRef<HTMLInputElement>(null)
   const resultsRef = useRef<HTMLDivElement>(null)
   const abortRef = useRef<AbortController | null>(null)
+  const formRef = useRef<HTMLFormElement>(null)
+  const [promptVisible, setPromptVisible] = useState(true)
+  const online = useOnline()
+  const install = useInstallPrompt()
+  useServiceWorker()
+
+  // mobile: once the prompt scrolls away, a bottom bar brings it back
+  useEffect(() => {
+    const form = formRef.current
+    if (!form) return
+    const io = new IntersectionObserver(([entry]) => setPromptVisible(entry.isIntersecting))
+    io.observe(form)
+    return () => io.disconnect()
+  }, [])
+
+  const backToPrompt = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" })
+    setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 350)
+  }
 
   // "/" focuses the prompt, like most dev tools
   useEffect(() => {
@@ -163,6 +183,27 @@ export function ShellExplainer({ initialCommand = "" }: { initialCommand?: strin
     setTimeout(() => setCopied(false), 1500)
   }
 
+  // restore a saved explanation — no API call, so it also works offline
+  const restoreFromHistory = (item: CommandHistoryItem) => {
+    abortRef.current?.abort()
+    setIsAnalyzing(false)
+    setError(null)
+    setMode("explain")
+    setCommand(item.command)
+    setAnalyzed(item.command)
+    setGenNote("")
+    window.history.replaceState(null, "", `?c=${encodeURIComponent(item.command)}`)
+    setResult({
+      shell: item.shell ?? "bash",
+      parts: item.parts,
+      overall_explanation: item.overall_explanation,
+      risk_level: item.risk_level ?? "low",
+      safety_notes: item.safety_notes,
+      examples: item.examples,
+    })
+    requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }))
+  }
+
   const busy = isAnalyzing || isGenerating
   const aiRisk = analyzed && analyzed === command ? result?.risk_level : undefined
   const shellLabel = mode === "write" ? (targetShell === "powershell" ? "pwsh" : "bash") : result?.shell === "powershell" && analyzed === command ? "pwsh" : "zsh"
@@ -173,7 +214,7 @@ export function ShellExplainer({ initialCommand = "" }: { initialCommand?: strin
       <div aria-hidden className="bg-grid pointer-events-none absolute inset-x-0 top-0 h-[720px]" />
 
       {/* Nav */}
-      <header className="sticky top-0 z-50 border-b border-transparent bg-background/70 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
+      <header className="sticky top-0 z-50 border-b border-transparent bg-background/70 pt-[env(safe-area-inset-top)] backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
         <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
           <Link href="/" className="flex items-center gap-2.5">
             <span aria-hidden className="grid size-7 place-items-center rounded-md bg-primary font-mono text-xs font-bold text-primary-foreground">
@@ -189,6 +230,14 @@ export function ShellExplainer({ initialCommand = "" }: { initialCommand?: strin
             <a href="#faq" className="hidden rounded-md px-3 py-1.5 text-muted-foreground transition-colors hover:text-foreground sm:block">
               FAQ
             </a>
+            {install && (
+              <button
+                onClick={install}
+                className="mr-1 inline-flex h-9 items-center gap-1.5 rounded-md border px-3 text-xs font-medium transition-colors hover:bg-accent"
+              >
+                <Download className="size-3.5" /> Install app
+              </button>
+            )}
             <a href={REPO} target="_blank" rel="noreferrer" aria-label="GitHub" className="grid size-9 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
               <Github className="size-4" />
             </a>
@@ -199,20 +248,20 @@ export function ShellExplainer({ initialCommand = "" }: { initialCommand?: strin
 
       <main className="relative mx-auto max-w-6xl px-5">
         {/* Hero — the prompt is the product */}
-        <section className="mx-auto max-w-3xl pb-14 pt-16 text-center sm:pt-24">
-          <p className="mb-5 font-mono text-xs text-muted-foreground">
+        <section className="mx-auto max-w-3xl pb-12 pt-8 sm:pb-14 sm:pt-24 sm:text-center">
+          <p className="mb-4 font-mono text-xs text-muted-foreground sm:mb-5">
             <span className="text-accent-ink">$</span> man --but-readable
           </p>
-          <h1 className="text-balance text-4xl font-semibold tracking-[-0.035em] sm:text-6xl">
+          <h1 className="text-balance text-[2.5rem] font-semibold leading-[1.02] tracking-[-0.04em] sm:text-6xl sm:leading-[1.05] sm:tracking-[-0.035em]">
             Read the command
             <br className="hidden sm:block" /> <span className="text-muted-foreground">before it reads your disk.</span>
           </h1>
-          <p className="mx-auto mt-5 max-w-xl text-pretty text-base text-muted-foreground sm:text-lg">
+          <p className="mt-4 max-w-xl text-pretty text-[15px] text-muted-foreground sm:mx-auto sm:mt-5 sm:text-lg">
             Paste any shell one-liner. Get every flag, pipe and redirect explained — and a risk check before you hit enter.
           </p>
 
           {/* Terminal prompt */}
-          <div role="tablist" aria-label="Mode" className="mx-auto mt-10 inline-flex rounded-lg border bg-card/60 p-1 text-sm">
+          <div role="tablist" aria-label="Mode" className="mt-7 flex rounded-lg border bg-card/60 p-1 text-sm sm:mx-auto sm:mt-10 sm:inline-flex">
             {(
               [
                 ["explain", "Explain a command"],
@@ -227,14 +276,22 @@ export function ShellExplainer({ initialCommand = "" }: { initialCommand?: strin
                   setMode(m)
                   requestAnimationFrame(() => inputRef.current?.focus())
                 }}
-                className={`rounded-md px-3 py-1.5 transition-colors ${mode === m ? "bg-primary font-medium text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+                className={`flex-1 rounded-md px-3 py-2 transition-colors sm:flex-none sm:py-1.5 ${mode === m ? "bg-primary font-medium text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
               >
                 {label}
               </button>
             ))}
           </div>
 
+          {!online && (
+            <p role="status" className="mt-4 flex items-center gap-2 rounded-lg border border-warning/40 bg-card px-3 py-2 text-left text-sm text-muted-foreground sm:justify-center">
+              <WifiOff className="size-4 shrink-0 text-warning" />
+              You&apos;re offline. Your history still works; new explanations need a connection.
+            </p>
+          )}
+
           <form
+            ref={formRef}
             onSubmit={(e) => {
               e.preventDefault()
               if (mode === "write") generate()
@@ -283,7 +340,7 @@ export function ShellExplainer({ initialCommand = "" }: { initialCommand?: strin
               />
               <button
                 type="submit"
-                disabled={!(mode === "write" ? task : command).trim() || busy}
+                disabled={!(mode === "write" ? task : command).trim() || busy || !online}
                 className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-primary px-3.5 py-2 text-sm font-medium text-primary-foreground transition-[transform,opacity] hover:opacity-90 active:scale-[0.97] disabled:opacity-40"
               >
                 {busy ? (
@@ -297,18 +354,18 @@ export function ShellExplainer({ initialCommand = "" }: { initialCommand?: strin
             </label>
             {mode === "explain" && command && (
               <div className="border-t border-term-border px-4 py-2.5 sm:px-5">
-                <SyntaxHighlighter command={command} className="break-all text-xs opacity-90" />
+                <SyntaxHighlighter command={command} className="text-xs opacity-90 [overflow-wrap:anywhere]" />
               </div>
             )}
           </form>
 
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-            <span className="text-xs text-muted-foreground">Try</span>
+          <div className="-mx-5 mt-4 flex items-center gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:mt-5 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
+            <span className="shrink-0 text-xs text-muted-foreground">Try</span>
             {HERO_EXAMPLES.map((ex) => (
               <button
                 key={ex}
                 onClick={() => analyze(ex)}
-                className="max-w-[16rem] truncate rounded-full border bg-card/60 px-3 py-1 font-mono text-xs text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground"
+                className="max-w-[16rem] shrink-0 truncate rounded-full border bg-card/60 px-3 py-1.5 font-mono text-xs text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground"
               >
                 {ex}
               </button>
@@ -322,7 +379,7 @@ export function ShellExplainer({ initialCommand = "" }: { initialCommand?: strin
         {/* Results */}
         <div ref={resultsRef} className="scroll-mt-20">
           {showResults && (
-            <section aria-live="polite" className="grid gap-5 pb-20 lg:grid-cols-[minmax(0,1fr)_340px]">
+            <section aria-live="polite" className="grid grid-cols-1 gap-5 pb-20 lg:grid-cols-[minmax(0,1fr)_340px]">
               <div className="min-w-0 space-y-5">
                 {error && (
                   <div role="alert" className="flex gap-3 rounded-xl border border-destructive/40 bg-card p-5 text-sm animate-rise">
@@ -367,7 +424,7 @@ export function ShellExplainer({ initialCommand = "" }: { initialCommand?: strin
                             <li key={ex.command}>
                               <button onClick={() => analyze(ex.command)} className="group flex w-full items-center gap-4 px-5 py-3.5 text-left transition-colors hover:bg-accent/50">
                                 <div className="min-w-0 flex-1">
-                                  <SyntaxHighlighter command={ex.command} className="break-all" />
+                                  <SyntaxHighlighter command={ex.command} className="[overflow-wrap:anywhere]" />
                                   <p className="mt-1 text-sm text-muted-foreground">{ex.description}</p>
                                 </div>
                                 <ArrowRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
@@ -383,30 +440,14 @@ export function ShellExplainer({ initialCommand = "" }: { initialCommand?: strin
 
               <aside className="space-y-5">
                 <CommandTester command={analyzed || command} aiRisk={result?.risk_level} aiSafetyNotes={result?.safety_notes} onUseAlternative={(alt) => analyze(alt)} />
-                <CommandHistory
-                  onSelectCommand={(item) => {
-                    // restore from cache — no API call
-                    abortRef.current?.abort()
-                    setIsAnalyzing(false)
-                    setError(null)
-                    setCommand(item.command)
-                    setAnalyzed(item.command)
-                    setGenNote("")
-                    window.history.replaceState(null, "", `?c=${encodeURIComponent(item.command)}`)
-                    setResult({
-                      shell: item.shell ?? "bash",
-                      parts: item.parts,
-                      overall_explanation: item.overall_explanation,
-                      risk_level: item.risk_level ?? "low",
-                      safety_notes: item.safety_notes,
-                      examples: item.examples,
-                    })
-                  }}
-                />
+                <CommandHistory onSelectCommand={restoreFromHistory} />
               </aside>
             </section>
           )}
         </div>
+
+        {/* Home view: recent history, so saved explanations are one tap away (and offline) */}
+        {!showResults && <CommandHistory onSelectCommand={restoreFromHistory} hideWhenEmpty className="mx-auto mb-16 max-w-3xl" title="Recent" />}
 
         {/* Browse */}
         <section id="browse" className="scroll-mt-20 border-t py-20">
@@ -431,7 +472,7 @@ export function ShellExplainer({ initialCommand = "" }: { initialCommand?: strin
                         }}
                         className="group flex w-full items-center gap-3 rounded-md px-2 py-1.5 text-left transition-colors hover:bg-accent"
                       >
-                        <SyntaxHighlighter command={c} className="min-w-0 flex-1 truncate text-xs" />
+                        <SyntaxHighlighter command={c} className="min-w-0 flex-1 text-xs [overflow-wrap:anywhere] sm:truncate" />
                         <ArrowUpRight className="size-3.5 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
                       </button>
                     </li>
@@ -460,7 +501,7 @@ export function ShellExplainer({ initialCommand = "" }: { initialCommand?: strin
       </main>
 
       <footer className="border-t">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-5 py-8 text-xs text-muted-foreground sm:flex-row sm:items-center">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-5 pt-8 pb-[calc(2rem+env(safe-area-inset-bottom))] text-xs text-muted-foreground sm:flex-row sm:items-center">
           <p className="font-mono">
             <span className="text-accent-ink">❯</span> shellpanel — explains, never executes.
           </p>
@@ -474,6 +515,26 @@ export function ShellExplainer({ initialCommand = "" }: { initialCommand?: strin
           </div>
         </div>
       </footer>
+
+      {/* mobile: prompt is off-screen → one tap back to it */}
+      {showResults && !promptVisible && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/85 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-xl animate-rise lg:hidden">
+          <div className="flex gap-2">
+            <button
+              onClick={backToPrompt}
+              className="flex h-11 min-w-0 flex-1 items-center gap-2 rounded-lg border border-term-border bg-term-bg px-3 text-left font-mono text-sm text-white/50"
+            >
+              <span className="text-primary">❯</span>
+              <span className="truncate">Explain another command…</span>
+            </button>
+            {result && (
+              <button onClick={share} aria-label={copied ? "Link copied" : "Share"} className="grid size-11 shrink-0 place-items-center rounded-lg border bg-card">
+                {copied ? <Check className="size-4 text-success" /> : <Link2 className="size-4" />}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   )
 }

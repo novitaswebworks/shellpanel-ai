@@ -34,7 +34,7 @@ export function VisualCommandExplainer({ command, parts, shell }: VisualCommandE
   return (
     <section aria-labelledby="breakdown-title" className="overflow-hidden rounded-xl border bg-card animate-rise">
       <header className="flex items-center justify-between gap-3 border-b px-5 py-3">
-        <h2 id="breakdown-title" className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+        <h2 id="breakdown-title" className="whitespace-nowrap font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
           Breakdown · {parts.length} tokens
         </h2>
         <button
@@ -42,7 +42,7 @@ export function VisualCommandExplainer({ command, parts, shell }: VisualCommandE
           className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
         >
           {copied ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5" />}
-          {copied ? "Copied" : "Copy command"}
+          {copied ? "Copied" : <>Copy<span className="hidden sm:inline"> command</span></>}
         </button>
       </header>
 
@@ -78,15 +78,16 @@ export function VisualCommandExplainer({ command, parts, shell }: VisualCommandE
             onMouseLeave={() => setActive(null)}
             style={{ "--tok": tokVar(part.type) } as React.CSSProperties}
             className={cn(
-              "grid gap-x-5 gap-y-1.5 px-5 py-4 transition-colors sm:grid-cols-[minmax(0,12rem)_1fr]",
+              "grid gap-x-5 gap-y-1 px-4 py-3 transition-colors sm:gap-y-1.5 sm:px-5 sm:py-4 sm:grid-cols-[minmax(0,12rem)_1fr]",
               active === i && "bg-accent/60",
               active !== null && active !== i && "opacity-60",
             )}
           >
             <div className="flex min-w-0 items-start gap-2.5">
               <span className="mt-1.5 size-2 shrink-0 rounded-full bg-(--tok)" />
-              <div className="min-w-0">
-                <code className="block break-all font-mono text-sm font-medium text-(--tok)">{part.text}</code>
+              {/* phones: token and type on one line; wider screens: stacked in the left column */}
+              <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 sm:block">
+                <code className="font-mono text-sm font-medium text-(--tok) [overflow-wrap:anywhere] sm:block">{part.text}</code>
                 <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">{part.type}</span>
               </div>
             </div>

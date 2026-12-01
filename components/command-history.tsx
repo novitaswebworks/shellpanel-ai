@@ -9,15 +9,20 @@ import { cn } from "@/lib/utils"
 interface CommandHistoryProps {
   onSelectCommand?: (item: CommandHistoryItem) => void
   className?: string
+  title?: string
+  /** render nothing until there is at least one saved command */
+  hideWhenEmpty?: boolean
 }
 
-export function CommandHistory({ onSelectCommand, className }: CommandHistoryProps) {
+export function CommandHistory({ onSelectCommand, className, title = "History", hideWhenEmpty = false }: CommandHistoryProps) {
   // re-renders whenever history changes, in this tab or another one
   const raw = useSyncExternalStore(subscribeHistory, historySnapshot, () => null)
   const history = useMemo(() => (raw ? commandHistory.getHistory() : []), [raw])
   const [query, setQuery] = useState("")
   const [favoritesOnly, setFavoritesOnly] = useState(false)
 
+
+  if (hideWhenEmpty && history.length === 0) return null
 
   const q = query.toLowerCase()
   const items = history.filter(
@@ -30,7 +35,7 @@ export function CommandHistory({ onSelectCommand, className }: CommandHistoryPro
     <section aria-labelledby="history-title" className={cn("flex flex-col rounded-xl border bg-card", className)}>
       <header className="flex items-center justify-between gap-2 border-b px-5 py-3">
         <h2 id="history-title" className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
-          History {history.length > 0 && <span className="text-foreground/60">· {history.length}</span>}
+          {title} {history.length > 0 && <span className="text-foreground/60">· {history.length}</span>}
         </h2>
         <div className="flex items-center gap-1">
           <button

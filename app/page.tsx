@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { ShellExplainer } from "@/components/shell-explainer"
 import { MAX_COMMAND_LENGTH } from "@/lib/site"
 
-type Props = { searchParams: Promise<{ c?: string | string[] }> }
+type Props = { searchParams: Promise<{ c?: string | string[]; mode?: string | string[] }> }
 
 const sharedCommand = async (searchParams: Props["searchParams"]) => {
   const c = (await searchParams).c
@@ -26,5 +26,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 }
 
 export default async function Page({ searchParams }: Props) {
-  return <ShellExplainer initialCommand={await sharedCommand(searchParams)} />
+  // ?mode=write comes from the installed app's "Write a command" shortcut
+  const mode = (await searchParams).mode === "write" ? "write" : "explain"
+  return <ShellExplainer initialCommand={await sharedCommand(searchParams)} initialMode={mode} />
 }
